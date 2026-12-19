@@ -1,0 +1,8 @@
+# CSE-CIC-IDS2018: only the 20 February 2018 export ("Thuesday-20-02-2018_TrafficForML_CICFlowMeter.csv",
+# also named 02-20-2018.csv on some mirrors) carries Src IP, Dst IP and Flow ID. Point raw_dir at the folder
+# that contains it; the other nine day files are detected and skipped automatically.
+dataset: cicids2018
+raw_dir: data/raw/CSE-CIC-IDS2018
+processed_dir: data/processed
+results_dir: results
+slot_seconds: 60

@@ -1,0 +1,36 @@
+Setting,Value,W (slot) CrossPeer,AP CrossPeer,F1 CrossPeer,W (slot) Energy,AP Energy,F1 Energy
+CSE-CIC-IDS2018,,,,,,,
+Slot width (s),30,0.699,0.003,0.005,0.256,0.001,0.005
+Slot width (s),60 (default),0.996,0.032,0.036,0.557,0.002,0.004
+Slot width (s),120,0.996,0.044,0.021,0.679,0.015,0.004
+Slot width (s),300,0.998,0.024,0.010,0.992,0.006,0.010
+Embedding dimension,8,0.674,0.006,0.006,0.274,0.000,0.000
+Embedding dimension,16 (default),0.996,0.032,0.036,0.557,0.002,0.004
+Embedding dimension,32,0.996,0.147,0.039,0.795,0.120,0.004
+Encoder,PCA (default),0.996,0.032,0.036,0.557,0.002,0.004
+Encoder,Autoencoder,0.994,0.139,0.037,0.333,0.117,0.004
+Service key,"Address, port, protocol (default)",0.996,0.032,0.036,0.557,0.002,0.004
+Service key,Address,0.997,0.163,0.059,0.563,0.110,0.006
+Lockout (min),15,0.871,0.010,0.012,0.557,0.003,0.004
+Lockout (min),60 (default),0.996,0.032,0.036,0.557,0.002,0.004
+Lockout (min),240,0.996,0.032,0.036,0.557,0.002,0.004
+History spans (slots),2-8,0.996,0.030,0.037,0.475,0.002,0.004
+History spans (slots),2-8-32 (default),0.996,0.032,0.036,0.557,0.002,0.004
+History spans (slots),4-16-64,0.995,0.031,0.034,0.671,0.002,0.004
+CIC-IDS2017,,,,,,,
+Slot width (s),60 (default),0.768,0.031,0.037,0.738,0.031,0.003
+Slot width (s),120,0.827,0.026,0.057,0.811,0.025,0.010
+Slot width (s),300,0.838,0.019,0.023,0.841,0.022,0.049
+Embedding dimension,8,0.817,0.034,0.050,0.812,0.041,0.095
+Embedding dimension,16 (default),0.768,0.031,0.037,0.738,0.031,0.003
+Embedding dimension,32,0.740,0.027,0.051,0.664,0.026,0.002
+Encoder,PCA (default),0.768,0.031,0.037,0.738,0.031,0.003
+Encoder,Autoencoder,0.770,0.030,0.030,0.737,0.031,0.005
+Service key,"Address, port, protocol (default)",0.768,0.031,0.037,0.738,0.031,0.003
+Service key,Address,0.781,0.026,0.104,0.773,0.015,0.020
+Lockout (min),15,0.768,0.029,0.024,0.741,0.031,0.003
+Lockout (min),60 (default),0.768,0.031,0.037,0.738,0.031,0.003
+Lockout (min),240,0.768,0.031,0.037,0.738,0.031,0.003
+History spans (slots),2-8,0.774,0.031,0.019,0.710,0.034,0.002
+History spans (slots),2-8-32 (default),0.768,0.031,0.037,0.738,0.031,0.003
+History spans (slots),4-16-64,0.788,0.029,0.026,0.754,0.031,0.003

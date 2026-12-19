@@ -1,0 +1,4409 @@
+{
+  "dataset": "cicids2017",
+  "tag": "main",
+  "seed": 1,
+  "light": false,
+  "config": {
+    "dataset": "cicids2017",
+    "raw_dir": "data/raw/CIC-IDS2017/TrafficLabelling",
+    "processed_dir": "data/processed",
+    "results_dir": "results",
+    "device": "auto",
+    "slot_seconds": 60,
+    "service_key": "dst_ip_port_proto",
+    "source_key": "src_ip",
+    "label_rule": "any",
+    "fix_12h_clock": "auto",
+    "chunk_rows": 500000,
+    "encoder": {
+      "type": "pca",
+      "dim": 16,
+      "clip": 8.0,
+      "max_fit_flows": 1500000,
+      "ae": {
+        "hidden": [
+          128,
+          64
+        ],
+        "epochs": 8,
+        "batch_size": 4096,
+        "lr": 0.001,
+        "weight_decay": 1e-05
+      }
+    },
+    "source_descriptor": {
+      "log_count": true
+    },
+    "forecast": {
+      "spans": [
+        2,
+        8,
+        32
+      ],
+      "prototypes": [
+        8,
+        32,
+        64
+      ],
+      "ridge_alpha": 1.0,
+      "kmeans_iters": 60,
+      "kmeans_restarts": 5,
+      "kmeans_max_samples": 300000,
+      "max_fit_groups": 3000000,
+      "history_features": true
+    },
+    "whitening": {
+      "type": "ledoit_wolf",
+      "count_scaling": true,
+      "count_edges": [
+        1,
+        2,
+        4,
+        8,
+        16,
+        32,
+        64
+      ],
+      "min_bin_samples": 200,
+      "max_fit_rows": 1000000
+    },
+    "scoring": {
+      "size_standardize": true,
+      "tail_quantile": 0.95,
+      "fusion": "fisher"
+    },
+    "calibration": {
+      "quantile": 0.99
+    },
+    "gating": {
+      "enabled": true,
+      "max_lockout_minutes": 60,
+      "global_alert_fraction": 0.05,
+      "global_min_alerts": 20
+    },
+    "split": {
+      "mode": "auto",
+      "guard_minutes": 10,
+      "merge_gap_minutes": 5,
+      "min_attack_flows": 100,
+      "fractions": [
+        0.7,
+        0.15,
+        0.15
+      ],
+      "manual": {
+        "fit_end": null,
+        "val_end": null,
+        "cal_end": null,
+        "test_end": null
+      },
+      "min_pre_attack_minutes": 60
+    },
+    "baselines": {
+      "enabled": [
+        "static",
+        "iforest",
+        "knn",
+        "ae_source",
+        "ae_flow"
+      ],
+      "iforest": {
+        "n_estimators": 200,
+        "max_samples": 256,
+        "max_fit": 200000
+      },
+      "knn": {
+        "k": 10,
+        "bank_size_gpu": 100000,
+        "bank_size_cpu": 10000
+      },
+      "ae_source": {
+        "hidden": [
+          64,
+          32
+        ],
+        "bottleneck": 8,
+        "epochs": 20,
+        "batch_size": 4096,
+        "lr": 0.001
+      },
+      "ae_flow": {
+        "hidden": [
+          128,
+          64
+        ],
+        "bottleneck": 16,
+        "epochs": 6,
+        "batch_size": 8192,
+        "lr": 0.001,
+        "max_fit_flows": 1500000
+      }
+    },
+    "evaluation": {
+      "bootstrap": 1000,
+      "bootstrap_cpu": 200,
+      "block_minutes": 10,
+      "bootstrap_seeds": "first",
+      "group_size": {
+        "enabled": true,
+        "sizes": [
+          1,
+          2,
+          4,
+          6,
+          8,
+          10
+        ],
+        "repeats": 5,
+        "min_positive_slots": 3
+      },
+      "episode_bins_minutes": [
+        0,
+        5,
+        10,
+        20,
+        40,
+        100000
+      ],
+      "save_scores": "first"
+    },
+    "ablations": {
+      "enabled": true
+    },
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "quick": {
+      "enabled": false,
+      "pre_hours": 3,
+      "post_hours": 1
+    },
+    "time_window": {
+      "enabled": true,
+      "quantile": 0.0002,
+      "pad_minutes": 60
+    },
+    "resume": true
+  },
+  "config_hash": "e2352d533f",
+  "environment": {
+    "python": "3.12.10",
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "torch": "2.14.1+cu126",
+    "sklearn": "1.10.0",
+    "scipy": "1.18.1",
+    "device": "cuda",
+    "cpu_count": 20,
+    "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+    "cuda": "12.6"
+  },
+  "split": {
+    "intervals": [
+      {
+        "start": 1499159820.0,
+        "end": 1499163600.0,
+        "flows": 7937,
+        "start_text": "2017-07-04 09:17:00",
+        "end_text": "2017-07-04 10:20:00"
+      },
+      {
+        "start": 1499177340.0,
+        "end": 1499181060.0,
+        "flows": 5897,
+        "start_text": "2017-07-04 14:09:00",
+        "end_text": "2017-07-04 15:11:00"
+      },
+      {
+        "start": 1499248080.0,
+        "end": 1499251020.0,
+        "flows": 11289,
+        "start_text": "2017-07-05 09:48:00",
+        "end_text": "2017-07-05 10:37:00"
+      },
+      {
+        "start": 1499251380.0,
+        "end": 1499253540.0,
+        "flows": 241366,
+        "start_text": "2017-07-05 10:43:00",
+        "end_text": "2017-07-05 11:19:00"
+      },
+      {
+        "start": 1499332500.0,
+        "end": 1499335200.0,
+        "flows": 1507,
+        "start_text": "2017-07-06 09:15:00",
+        "end_text": "2017-07-06 10:00:00"
+      },
+      {
+        "start": 1499336100.0,
+        "end": 1499337720.0,
+        "flows": 673,
+        "start_text": "2017-07-06 10:15:00",
+        "end_text": "2017-07-06 10:42:00"
+      },
+      {
+        "start": 1499421840.0,
+        "end": 1499432340.0,
+        "flows": 1964,
+        "start_text": "2017-07-07 10:04:00",
+        "end_text": "2017-07-07 12:59:00"
+      },
+      {
+        "start": 1499435520.0,
+        "end": 1499436000.0,
+        "flows": 227,
+        "start_text": "2017-07-07 13:52:00",
+        "end_text": "2017-07-07 14:00:00"
+      },
+      {
+        "start": 1499436840.0,
+        "end": 1499436960.0,
+        "flows": 138,
+        "start_text": "2017-07-07 14:14:00",
+        "end_text": "2017-07-07 14:16:00"
+      },
+      {
+        "start": 1499439060.0,
+        "end": 1499439360.0,
+        "flows": 138493,
+        "start_text": "2017-07-07 14:51:00",
+        "end_text": "2017-07-07 14:56:00"
+      },
+      {
+        "start": 1499439780.0,
+        "end": 1499440380.0,
+        "flows": 11040,
+        "start_text": "2017-07-07 15:03:00",
+        "end_text": "2017-07-07 15:13:00"
+      },
+      {
+        "start": 1499440860.0,
+        "end": 1499440980.0,
+        "flows": 9025,
+        "start_text": "2017-07-07 15:21:00",
+        "end_text": "2017-07-07 15:23:00"
+      },
+      {
+        "start": 1499442960.0,
+        "end": 1499444160.0,
+        "flows": 128027,
+        "start_text": "2017-07-07 15:56:00",
+        "end_text": "2017-07-07 16:16:00"
+      }
+    ],
+    "slot_bounds": {
+      "fit": 317,
+      "val": 419,
+      "cal": 1452,
+      "test": null
+    },
+    "times": {
+      "fit": "2017-07-03 14:12:00",
+      "val": "2017-07-03 15:54:00",
+      "cal": "2017-07-04 09:07:00",
+      "test": null
+    },
+    "time_outliers_removed": 0
+  },
+  "stats": {
+    "flows_total": 2830743,
+    "flows_used": 2830743,
+    "time_outliers_removed": 0,
+    "attack_flows": 557646,
+    "labels": {
+      "BENIGN": 2273097,
+      "DoS Hulk": 231073,
+      "PortScan": 158930,
+      "DDoS": 128027,
+      "DoS GoldenEye": 10293,
+      "FTP-Patator": 7938,
+      "SSH-Patator": 5897,
+      "DoS slowloris": 5796,
+      "DoS Slowhttptest": 5499,
+      "Bot": 1966,
+      "Web Attack - Brute Force": 1507,
+      "Web Attack - XSS": 652,
+      "Infiltration": 36,
+      "Web Attack - Sql Injection": 21,
+      "Heartbleed": 11
+    },
+    "attack_flows_by_protocol": {
+      "6": 557639,
+      "0": 6,
+      "17": 1
+    },
+    "source_slots": 796093,
+    "service_slots": 747367,
+    "services": 228271,
+    "sources": 17005,
+    "slots": 2454,
+    "periods": {
+      "fit": {
+        "source_slots": 128261,
+        "service_slots": 121579,
+        "positive_source_slots": 0,
+        "flows": 375300,
+        "slots": 317
+      },
+      "val": {
+        "source_slots": 25175,
+        "service_slots": 23496,
+        "positive_source_slots": 0,
+        "flows": 80290,
+        "slots": 102
+      },
+      "cal": {
+        "source_slots": 24884,
+        "service_slots": 23192,
+        "positive_source_slots": 0,
+        "flows": 81517,
+        "slots": 82
+      },
+      "test": {
+        "source_slots": 617773,
+        "service_slots": 579100,
+        "positive_source_slots": 12641,
+        "flows": 2293636,
+        "slots": 1953
+      }
+    },
+    "test_mixed_service_slots": 124,
+    "test_mixed_slots": 520,
+    "test_mean_sources_in_mixed": 2.6129032258064515,
+    "test_mean_attackers_in_mixed": 1.0,
+    "test_attack_sources": 10,
+    "test_attack_source_names": [
+      "192.168.10.12",
+      "192.168.10.14",
+      "192.168.10.15",
+      "192.168.10.17",
+      "192.168.10.5",
+      "192.168.10.50",
+      "192.168.10.8",
+      "192.168.10.9",
+      "172.16.0.1",
+      "205.174.165.73"
+    ],
+    "groups_with_peers_fraction": 0.037950565117271705,
+    "throughput_rows_per_s": 20882.48400574006,
+    "test_stream_seconds": 29.583310099995288
+  },
+  "encoder": {
+    "features_used": [
+      "Flow Duration",
+      "Total Fwd Packets",
+      "Total Backward Packets",
+      "Total Length of Fwd Packets",
+      "Total Length of Bwd Packets",
+      "Fwd Packet Length Max",
+      "Fwd Packet Length Min",
+      "Fwd Packet Length Mean",
+      "Fwd Packet Length Std",
+      "Bwd Packet Length Max",
+      "Bwd Packet Length Min",
+      "Bwd Packet Length Mean",
+      "Bwd Packet Length Std",
+      "Flow Bytes/s",
+      "Flow Packets/s",
+      "Flow IAT Mean",
+      "Flow IAT Std",
+      "Flow IAT Max",
+      "Flow IAT Min",
+      "Fwd IAT Total",
+      "Fwd IAT Mean",
+      "Fwd IAT Std",
+      "Fwd IAT Max",
+      "Fwd IAT Min",
+      "Bwd IAT Total",
+      "Bwd IAT Mean",
+      "Bwd IAT Std",
+      "Bwd IAT Max",
+      "Bwd IAT Min",
+      "Fwd PSH Flags",
+      "Fwd Header Length",
+      "Bwd Header Length",
+      "Fwd Packets/s",
+      "Bwd Packets/s",
+      "Min Packet Length",
+      "Max Packet Length",
+      "Packet Length Mean",
+      "Packet Length Std",
+      "Packet Length Variance",
+      "FIN Flag Count",
+      "SYN Flag Count",
+      "RST Flag Count",
+      "PSH Flag Count",
+      "ACK Flag Count",
+      "URG Flag Count",
+      "ECE Flag Count",
+      "Down/Up Ratio",
+      "Average Packet Size",
+      "Avg Fwd Segment Size",
+      "Avg Bwd Segment Size",
+      "Subflow Fwd Packets",
+      "Subflow Fwd Bytes",
+      "Subflow Bwd Packets",
+      "Subflow Bwd Bytes",
+      "Init_Win_bytes_forward",
+      "Init_Win_bytes_backward",
+      "act_data_pkt_fwd",
+      "min_seg_size_forward",
+      "Active Mean",
+      "Active Std",
+      "Active Max",
+      "Active Min",
+      "Idle Mean",
+      "Idle Std",
+      "Idle Max",
+      "Idle Min"
+    ],
+    "n_features": 66,
+    "encoder": "pca",
+    "dim": 16,
+    "pca_explained": 0.9816662883364989,
+    "fit_flows": 375300
+  },
+  "forecast": {
+    "prior": 4.266063904494382,
+    "short": 2.9155720654579502,
+    "multi": 2.710291778387811,
+    "proto8": 2.687768330247702,
+    "proto32": 2.642445123638066,
+    "proto64": 2.5974547529366703,
+    "selected": "proto64"
+  },
+  "whitening": {
+    "selected": {
+      "name": "lw+count",
+      "shrinkage": 0.0003083844559265022
+    },
+    "no_count": {
+      "name": "lw",
+      "shrinkage": 0.0003083844559265022
+    },
+    "no_proto": {
+      "name": "lw+count",
+      "shrinkage": 0.0002870473703461066
+    },
+    "short": {
+      "name": "lw+count",
+      "shrinkage": 0.00025096688300131343
+    },
+    "prior": {
+      "name": "lw+count",
+      "shrinkage": 0.0001231745461716277
+    },
+    "identity": {
+      "name": "identity",
+      "shrinkage": null
+    }
+  },
+  "tails": {
+    "PeerKernel": {
+      "u": 3.6003803133964274,
+      "xi": 1.4315616847478227,
+      "sigma": 13.397797563611796,
+      "p_u": 0.05007032348804501,
+      "n": 24884
+    },
+    "PeerKernelRaw": {
+      "u": 2.5262601494789116,
+      "xi": 1.4281242407242623,
+      "sigma": 8.614885294666664,
+      "p_u": 0.05007032348804501,
+      "n": 24884
+    },
+    "Inclusive": {
+      "u": 194.11991653442362,
+      "xi": 0.7658010879468613,
+      "sigma": 162.8606525884524,
+      "p_u": 0.05007032348804501,
+      "n": 24884
+    },
+    "Uncentered": {
+      "u": 5.212558126449585,
+      "xi": 1.384900403746334,
+      "sigma": 14.977162197785608,
+      "p_u": 0.05007032348804501,
+      "n": 24884
+    },
+    "Energy": {
+      "u": 55.249295234680176,
+      "xi": 0.33431264415946405,
+      "sigma": 24.010233177500695,
+      "p_u": 0.05007032348804501,
+      "n": 24884
+    }
+  },
+  "thresholds": {
+    "CrossPeer [ungated]": 7.215810775756836,
+    "PeerKernel [ungated]": 92.5959243774414,
+    "Energy [ungated]": 104.3910903930664,
+    "Service [ungated]": 100.81584167480469,
+    "Late [ungated]": 9.477048873901367,
+    "Signed [ungated]": 35.75695037841797,
+    "Cosine [ungated]": 1.1162688732147217,
+    "Second [ungated]": 80.60261535644531,
+    "Uncentered [ungated]": 99.57500457763672,
+    "Inclusive [ungated]": 679.0834350585938,
+    "CrossPeer-noStd [ungated]": 7.220651626586914,
+    "CrossPeer-incl [ungated]": 9.083531379699707,
+    "CrossPeer-uncent [ungated]": 7.268102645874023,
+    "CrossPeer": 7.215810775756836,
+    "PeerKernel": 92.5959243774414,
+    "Energy": 104.3910903930664,
+    "Service": 100.81584167480469,
+    "Late": 9.477048873901367,
+    "Signed": 35.75695037841797,
+    "Cosine": 1.1162688732147217,
+    "Second": 80.60261535644531,
+    "Uncentered": 99.57500457763672,
+    "Inclusive": 679.0834350585938,
+    "CrossPeer-noStd": 7.220651626586914,
+    "CrossPeer-incl": 9.083531379699707,
+    "CrossPeer-uncent": 7.268102645874023,
+    "CrossPeer [noWhiten]": 7.318512916564941,
+    "CrossPeer [noCount]": 7.175034523010254,
+    "CrossPeer [noProto]": 6.764731407165527,
+    "CrossPeer [short]": 7.002596378326416,
+    "CrossPeer [noTemporal]": 8.875493049621582,
+    "Static": 97.6258544921875,
+    "IForest": 0.5896751284599304,
+    "kNN": 2.936081647872925,
+    "AE": 0.6939882636070251,
+    "AE-flow": 0.8095695376396179
+  },
+  "metrics": {
+    "CrossPeer [ungated]": {
+      "AP": 0.02786696184585896,
+      "AUROC": 0.6652787327766418,
+      "W": 0.7346774193548388,
+      "RPrec": 0.6774193548387096,
+      "mixed_groups": 124,
+      "threshold": 7.215810775756836,
+      "tp": 33,
+      "fp": 9435,
+      "fn": 12608,
+      "tn": 595697,
+      "precision": 0.003485424588086185,
+      "recall": 0.0026105529625820743,
+      "F1": 0.002985209643131756,
+      "FPR": 0.01559163951005731,
+      "alerts": 9468,
+      "positives": 12641,
+      "Wn": 0.7618789799479823,
+      "RPn": 0.14550103150300414,
+      "mixed_slots": 520
+    },
+    "PeerKernel [ungated]": {
+      "AP": 0.022236308037437175,
+      "AUROC": 0.5025760531425476,
+      "W": 0.40456989247311825,
+      "RPrec": 0.3467741935483871,
+      "mixed_groups": 124,
+      "threshold": 92.5959243774414,
+      "tp": 83,
+      "fp": 2445,
+      "fn": 12558,
+      "tn": 602687,
+      "precision": 0.03283227848101266,
+      "recall": 0.0065659362392215806,
+      "F1": 0.01094337134946272,
+      "FPR": 0.004040440763337586,
+      "alerts": 2528,
+      "positives": 12641,
+      "Wn": 0.6317697948980702,
+      "RPn": 0.1852410626228469,
+      "mixed_slots": 520
+    },
+    "Energy [ungated]": {
+      "AP": 0.031159144273538223,
+      "AUROC": 0.6922605037689209,
+      "W": 0.8276881720430107,
+      "RPrec": 0.7661290322580645,
+      "mixed_groups": 124,
+      "threshold": 104.3910903930664,
+      "tp": 52,
+      "fp": 38192,
+      "fn": 12589,
+      "tn": 566940,
+      "precision": 0.0013596904089530383,
+      "recall": 0.004113598607705086,
+      "F1": 0.0020438243097179913,
+      "FPR": 0.06311350250854358,
+      "alerts": 38244,
+      "positives": 12641,
+      "Wn": 0.7264753458129545,
+      "RPn": 0.048876534304455724,
+      "mixed_slots": 520
+    },
+    "Service [ungated]": {
+      "AP": 0.03305383869652362,
+      "AUROC": 0.7078606486320496,
+      "W": 0.5,
+      "RPrec": 0.41559139784946236,
+      "mixed_groups": 124,
+      "threshold": 100.81584167480469,
+      "tp": 56,
+      "fp": 38847,
+      "fn": 12585,
+      "tn": 566285,
+      "precision": 0.0014394776752435544,
+      "recall": 0.004430029269836247,
+      "F1": 0.0021729008225981686,
+      "FPR": 0.06419591097479559,
+      "alerts": 38903,
+      "positives": 12641,
+      "Wn": 0.6335001367241941,
+      "RPn": 0.05402316183530905,
+      "mixed_slots": 520
+    },
+    "Late [ungated]": {
+      "AP": 0.03224258768646654,
+      "AUROC": 0.7013800740242004,
+      "W": 0.8276881720430107,
+      "RPrec": 0.7661290322580645,
+      "mixed_groups": 124,
+      "threshold": 9.477048873901367,
+      "tp": 56,
+      "fp": 38643,
+      "fn": 12585,
+      "tn": 566489,
+      "precision": 0.0014470658156541512,
+      "recall": 0.004430029269836247,
+      "F1": 0.00218153486560187,
+      "FPR": 0.06385879444484839,
+      "alerts": 38699,
+      "positives": 12641,
+      "Wn": 0.7044282214006862,
+      "RPn": 0.05189676743575154,
+      "mixed_slots": 520
+    },
+    "Signed [ungated]": {
+      "AP": 0.024305467538274166,
+      "AUROC": 0.5091555118560791,
+      "W": 0.32661290322580644,
+      "RPrec": 0.3225806451612903,
+      "mixed_groups": 124,
+      "threshold": 35.75695037841797,
+      "tp": 355,
+      "fp": 2312,
+      "fn": 12286,
+      "tn": 602820,
+      "precision": 0.13310836145481814,
+      "recall": 0.028083221264140496,
+      "F1": 0.04638097726678861,
+      "FPR": 0.0038206540060680976,
+      "alerts": 2667,
+      "positives": 12641,
+      "Wn": 0.5177965163524317,
+      "RPn": 0.20085712649328025,
+      "mixed_slots": 520
+    },
+    "Cosine [ungated]": {
+      "AP": 0.031689311706322824,
+      "AUROC": 0.5078404545783997,
+      "W": 0.35080645161290325,
+      "RPrec": 0.3467741935483871,
+      "mixed_groups": 124,
+      "threshold": 1.1162688732147217,
+      "tp": 465,
+      "fp": 2803,
+      "fn": 12176,
+      "tn": 602329,
+      "precision": 0.14228886168910648,
+      "recall": 0.03678506447274741,
+      "F1": 0.058457476899868,
+      "FPR": 0.004632047222754705,
+      "alerts": 3268,
+      "positives": 12641,
+      "Wn": 0.5169615581034614,
+      "RPn": 0.20767159473926858,
+      "mixed_slots": 520
+    },
+    "Second [ungated]": {
+      "AP": 0.02184911837536793,
+      "AUROC": 0.4980541467666626,
+      "W": 0.5411290322580645,
+      "RPrec": 0.49193548387096775,
+      "mixed_groups": 124,
+      "threshold": 80.60261535644531,
+      "tp": 52,
+      "fp": 2522,
+      "fn": 12589,
+      "tn": 602610,
+      "precision": 0.020202020202020204,
+      "recall": 0.004113598607705086,
+      "F1": 0.006835359842260927,
+      "FPR": 0.004167685728072553,
+      "alerts": 2574,
+      "positives": 12641,
+      "Wn": 0.6565254015027122,
+      "RPn": 0.17390478383164268,
+      "mixed_slots": 520
+    },
+    "Uncentered [ungated]": {
+      "AP": 0.021994597944505395,
+      "AUROC": 0.49579116702079773,
+      "W": 0.4618279569892473,
+      "RPrec": 0.3951612903225806,
+      "mixed_groups": 124,
+      "threshold": 99.57500457763672,
+      "tp": 67,
+      "fp": 2422,
+      "fn": 12574,
+      "tn": 602710,
+      "precision": 0.02691844114102049,
+      "recall": 0.005300213590696938,
+      "F1": 0.00885657633840053,
+      "FPR": 0.00400243252711805,
+      "alerts": 2489,
+      "positives": 12641,
+      "Wn": 0.6495065219200272,
+      "RPn": 0.17974074633131532,
+      "mixed_slots": 520
+    },
+    "Inclusive [ungated]": {
+      "AP": 0.03201795676439113,
+      "AUROC": 0.6995409727096558,
+      "W": 0.8086021505376345,
+      "RPrec": 0.75,
+      "mixed_groups": 124,
+      "threshold": 679.0834350585938,
+      "tp": 57,
+      "fp": 37997,
+      "fn": 12584,
+      "tn": 567135,
+      "precision": 0.001497871445840122,
+      "recall": 0.004509136935369037,
+      "F1": 0.002248742479534471,
+      "FPR": 0.06279125876668232,
+      "alerts": 38054,
+      "positives": 12641,
+      "Wn": 0.7391423627351534,
+      "RPn": 0.06818164937442409,
+      "mixed_slots": 520
+    },
+    "CrossPeer-noStd [ungated]": {
+      "AP": 0.027855165272718783,
+      "AUROC": 0.6652321815490723,
+      "W": 0.7362903225806453,
+      "RPrec": 0.6774193548387096,
+      "mixed_groups": 124,
+      "threshold": 7.220651626586914,
+      "tp": 29,
+      "fp": 9257,
+      "fn": 12612,
+      "tn": 595875,
+      "precision": 0.003122980831359035,
+      "recall": 0.0022941223004509137,
+      "F1": 0.002645140694121403,
+      "FPR": 0.015297488812358295,
+      "alerts": 9286,
+      "positives": 12641,
+      "Wn": 0.7623065775094804,
+      "RPn": 0.1415888442926242,
+      "mixed_slots": 520
+    },
+    "CrossPeer-incl [ungated]": {
+      "AP": 0.031609363942119634,
+      "AUROC": 0.6961861848831177,
+      "W": 0.8129032258064517,
+      "RPrec": 0.75,
+      "mixed_groups": 124,
+      "threshold": 9.083531379699707,
+      "tp": 54,
+      "fp": 38162,
+      "fn": 12587,
+      "tn": 566970,
+      "precision": 0.0014130207243039565,
+      "recall": 0.004271813938770667,
+      "F1": 0.0021236014707906484,
+      "FPR": 0.06306392654825724,
+      "alerts": 38216,
+      "positives": 12641,
+      "Wn": 0.7343285075489343,
+      "RPn": 0.05717209855498211,
+      "mixed_slots": 520
+    },
+    "CrossPeer-uncent [ungated]": {
+      "AP": 0.02758154208991493,
+      "AUROC": 0.6626719832420349,
+      "W": 0.7669354838709677,
+      "RPrec": 0.7096774193548387,
+      "mixed_groups": 124,
+      "threshold": 7.268102645874023,
+      "tp": 31,
+      "fp": 8435,
+      "fn": 12610,
+      "tn": 596697,
+      "precision": 0.003661705646113867,
+      "recall": 0.002452337631516494,
+      "F1": 0.0029374141280144026,
+      "FPR": 0.013939107500512285,
+      "alerts": 8466,
+      "positives": 12641,
+      "Wn": 0.7639832561841831,
+      "RPn": 0.1414420938953164,
+      "mixed_slots": 520
+    },
+    "CrossPeer": {
+      "AP": 0.029185800701384764,
+      "AUROC": 0.6667742133140564,
+      "W": 0.7373655913978495,
+      "RPrec": 0.6774193548387096,
+      "mixed_groups": 124,
+      "threshold": 7.215810775756836,
+      "tp": 265,
+      "fp": 10170,
+      "fn": 12376,
+      "tn": 594962,
+      "precision": 0.02539530426449449,
+      "recall": 0.020963531366189385,
+      "F1": 0.02296758537008147,
+      "FPR": 0.016806250537072902,
+      "alerts": 10435,
+      "positives": 12641,
+      "Wn": 0.7672491781630887,
+      "RPn": 0.19043429233276998,
+      "mixed_slots": 520
+    },
+    "PeerKernel": {
+      "AP": 0.02543084568092022,
+      "AUROC": 0.5033805966377258,
+      "W": 0.3978494623655914,
+      "RPrec": 0.3346774193548387,
+      "mixed_groups": 124,
+      "threshold": 92.5959243774414,
+      "tp": 404,
+      "fp": 3335,
+      "fn": 12237,
+      "tn": 601797,
+      "precision": 0.10805028082374966,
+      "recall": 0.03195949687524721,
+      "F1": 0.04932844932844933,
+      "FPR": 0.005511194251832658,
+      "alerts": 3739,
+      "positives": 12641,
+      "Wn": 0.634836357447724,
+      "RPn": 0.20972873481341342,
+      "mixed_slots": 520
+    },
+    "Energy": {
+      "AP": 0.03106718243116737,
+      "AUROC": 0.6912253499031067,
+      "W": 0.8276881720430107,
+      "RPrec": 0.7661290322580645,
+      "mixed_groups": 124,
+      "threshold": 104.3910903930664,
+      "tp": 71,
+      "fp": 40634,
+      "fn": 12570,
+      "tn": 564498,
+      "precision": 0.0017442574622282274,
+      "recall": 0.005616644252828099,
+      "F1": 0.002661867806395981,
+      "FPR": 0.06714898567585253,
+      "alerts": 40705,
+      "positives": 12641,
+      "Wn": 0.7325615704075836,
+      "RPn": 0.07158571326254036,
+      "mixed_slots": 520
+    },
+    "Service": {
+      "AP": 0.032857773029966765,
+      "AUROC": 0.7062339782714844,
+      "W": 0.5,
+      "RPrec": 0.41559139784946236,
+      "mixed_groups": 124,
+      "threshold": 100.81584167480469,
+      "tp": 73,
+      "fp": 41516,
+      "fn": 12568,
+      "tn": 563616,
+      "precision": 0.0017552718266849406,
+      "recall": 0.005774859583893679,
+      "F1": 0.002692236769315877,
+      "FPR": 0.06860651890827126,
+      "alerts": 41589,
+      "positives": 12641,
+      "Wn": 0.6389090119040051,
+      "RPn": 0.0750407796410359,
+      "mixed_slots": 520
+    },
+    "Late": {
+      "AP": 0.03206695978298999,
+      "AUROC": 0.6998287439346313,
+      "W": 0.8276881720430107,
+      "RPrec": 0.7661290322580645,
+      "mixed_groups": 124,
+      "threshold": 9.477048873901367,
+      "tp": 73,
+      "fp": 41286,
+      "fn": 12568,
+      "tn": 563846,
+      "precision": 0.0017650330036993156,
+      "recall": 0.005774859583893679,
+      "F1": 0.002703703703703704,
+      "FPR": 0.0682264365460759,
+      "alerts": 41359,
+      "positives": 12641,
+      "Wn": 0.7104659011262324,
+      "RPn": 0.07362779095488411,
+      "mixed_slots": 520
+    },
+    "Signed": {
+      "AP": 0.028899308573521243,
+      "AUROC": 0.5089235901832581,
+      "W": 0.3225806451612903,
+      "RPrec": 0.3185483870967742,
+      "mixed_groups": 124,
+      "threshold": 35.75695037841797,
+      "tp": 405,
+      "fp": 2704,
+      "fn": 12236,
+      "tn": 602428,
+      "precision": 0.13026696687037634,
+      "recall": 0.03203860454078,
+      "F1": 0.05142857142857143,
+      "FPR": 0.004468446553809747,
+      "alerts": 3109,
+      "positives": 12641,
+      "Wn": 0.5180119551264344,
+      "RPn": 0.2155761870252031,
+      "mixed_slots": 520
+    },
+    "Cosine": {
+      "AP": 0.03201564526859311,
+      "AUROC": 0.5076388120651245,
+      "W": 0.31048387096774194,
+      "RPrec": 0.3064516129032258,
+      "mixed_groups": 124,
+      "threshold": 1.1162688732147217,
+      "tp": 466,
+      "fp": 2870,
+      "fn": 12175,
+      "tn": 602262,
+      "precision": 0.1396882494004796,
+      "recall": 0.0368641721382802,
+      "F1": 0.058333854916442385,
+      "FPR": 0.004742766867394221,
+      "alerts": 3336,
+      "positives": 12641,
+      "Wn": 0.5167428555219091,
+      "RPn": 0.20746664226351996,
+      "mixed_slots": 520
+    },
+    "Second": {
+      "AP": 0.025101760589470182,
+      "AUROC": 0.4985491931438446,
+      "W": 0.5129032258064515,
+      "RPrec": 0.4637096774193548,
+      "mixed_groups": 124,
+      "threshold": 80.60261535644531,
+      "tp": 404,
+      "fp": 3258,
+      "fn": 12237,
+      "tn": 601874,
+      "precision": 0.1103222282905516,
+      "recall": 0.03195949687524721,
+      "F1": 0.04956143041158069,
+      "FPR": 0.005383949287097691,
+      "alerts": 3662,
+      "positives": 12641,
+      "Wn": 0.6576238676644024,
+      "RPn": 0.21337549346019305,
+      "mixed_slots": 520
+    },
+    "Uncentered": {
+      "AP": 0.025166224219484945,
+      "AUROC": 0.49612733721733093,
+      "W": 0.40940860215053765,
+      "RPrec": 0.3467741935483871,
+      "mixed_groups": 124,
+      "threshold": 99.57500457763672,
+      "tp": 404,
+      "fp": 3318,
+      "fn": 12237,
+      "tn": 601814,
+      "precision": 0.10854379365932294,
+      "recall": 0.03195949687524721,
+      "F1": 0.04937969809937053,
+      "FPR": 0.005483101207670393,
+      "alerts": 3722,
+      "positives": 12641,
+      "Wn": 0.6504486091927353,
+      "RPn": 0.2077324760954363,
+      "mixed_slots": 520
+    },
+    "Inclusive": {
+      "AP": 0.03197938977599571,
+      "AUROC": 0.6989505887031555,
+      "W": 0.8086021505376345,
+      "RPrec": 0.75,
+      "mixed_groups": 124,
+      "threshold": 679.0834350585938,
+      "tp": 86,
+      "fp": 40223,
+      "fn": 12555,
+      "tn": 564909,
+      "precision": 0.0021335185690540574,
+      "recall": 0.006803259235819951,
+      "F1": 0.003248347497639282,
+      "FPR": 0.06646979501992954,
+      "alerts": 40309,
+      "positives": 12641,
+      "Wn": 0.7461271480698056,
+      "RPn": 0.09236607008750403,
+      "mixed_slots": 520
+    },
+    "CrossPeer-noStd": {
+      "AP": 0.029203464928556976,
+      "AUROC": 0.6667625308036804,
+      "W": 0.7255376344086022,
+      "RPrec": 0.6532258064516129,
+      "mixed_groups": 124,
+      "threshold": 7.220651626586914,
+      "tp": 282,
+      "fp": 9972,
+      "fn": 12359,
+      "tn": 595160,
+      "precision": 0.027501462843768285,
+      "recall": 0.022308361680246816,
+      "F1": 0.02463419960690107,
+      "FPR": 0.01647904919918299,
+      "alerts": 10254,
+      "positives": 12641,
+      "Wn": 0.7682684171561817,
+      "RPn": 0.19497460188082985,
+      "mixed_slots": 520
+    },
+    "CrossPeer-incl": {
+      "AP": 0.031404990929225,
+      "AUROC": 0.6943351626396179,
+      "W": 0.8129032258064517,
+      "RPrec": 0.75,
+      "mixed_groups": 124,
+      "threshold": 9.083531379699707,
+      "tp": 72,
+      "fp": 41212,
+      "fn": 12569,
+      "tn": 563920,
+      "precision": 0.001744017052611181,
+      "recall": 0.005695751918360889,
+      "F1": 0.002670375521557719,
+      "FPR": 0.06810414917736957,
+      "alerts": 41284,
+      "positives": 12641,
+      "Wn": 0.7413097810960985,
+      "RPn": 0.08334338287954202,
+      "mixed_slots": 520
+    },
+    "CrossPeer-uncent": {
+      "AP": 0.028830458236893907,
+      "AUROC": 0.6638691425323486,
+      "W": 0.7615591397849463,
+      "RPrec": 0.7016129032258065,
+      "mixed_groups": 124,
+      "threshold": 7.268102645874023,
+      "tp": 263,
+      "fp": 9176,
+      "fn": 12378,
+      "tn": 595956,
+      "precision": 0.02786312109333616,
+      "recall": 0.020805316035123804,
+      "F1": 0.02382246376811594,
+      "FPR": 0.015163633719585148,
+      "alerts": 9439,
+      "positives": 12641,
+      "Wn": 0.7673509210535033,
+      "RPn": 0.18870476482540052,
+      "mixed_slots": 520
+    },
+    "CrossPeer [noWhiten]": {
+      "AP": 0.012789325545119714,
+      "AUROC": 0.2733481228351593,
+      "W": 0.592741935483871,
+      "RPrec": 0.5241935483870968,
+      "mixed_groups": 124,
+      "threshold": 7.318512916564941,
+      "tp": 6,
+      "fp": 3398,
+      "fn": 12635,
+      "tn": 601734,
+      "precision": 0.0017626321974148062,
+      "recall": 0.00047464599319674077,
+      "F1": 0.000747896540978498,
+      "FPR": 0.005615303768433995,
+      "alerts": 3404,
+      "positives": 12641,
+      "Wn": 0.5978901071798679,
+      "RPn": 0.08719851351678526,
+      "mixed_slots": 520
+    },
+    "CrossPeer [noCount]": {
+      "AP": 0.030045777304720425,
+      "AUROC": 0.6747782826423645,
+      "W": 0.7427419354838709,
+      "RPrec": 0.6854838709677419,
+      "mixed_groups": 124,
+      "threshold": 7.175034523010254,
+      "tp": 276,
+      "fp": 9915,
+      "fn": 12365,
+      "tn": 595217,
+      "precision": 0.027082720047100384,
+      "recall": 0.021833715687050077,
+      "F1": 0.024176594253679046,
+      "FPR": 0.01638485487463892,
+      "alerts": 10191,
+      "positives": 12641,
+      "Wn": 0.7737430734791554,
+      "RPn": 0.19639755751270213,
+      "mixed_slots": 520
+    },
+    "CrossPeer [noProto]": {
+      "AP": 0.01870126262996676,
+      "AUROC": 0.4269498288631439,
+      "W": 0.5645161290322581,
+      "RPrec": 0.5080645161290323,
+      "mixed_groups": 124,
+      "threshold": 6.764731407165527,
+      "tp": 292,
+      "fp": 18375,
+      "fn": 12349,
+      "tn": 586757,
+      "precision": 0.015642577811110517,
+      "recall": 0.023099438335574717,
+      "F1": 0.018653379327967293,
+      "FPR": 0.03036527567538983,
+      "alerts": 18667,
+      "positives": 12641,
+      "Wn": 0.7535756524583659,
+      "RPn": 0.18819593882702979,
+      "mixed_slots": 520
+    },
+    "CrossPeer [short]": {
+      "AP": 0.016541037315113978,
+      "AUROC": 0.4138173758983612,
+      "W": 0.4462365591397849,
+      "RPrec": 0.41935483870967744,
+      "mixed_groups": 124,
+      "threshold": 7.002596378326416,
+      "tp": 57,
+      "fp": 16928,
+      "fn": 12584,
+      "tn": 588204,
+      "precision": 0.003355902266705917,
+      "recall": 0.004509136935369037,
+      "F1": 0.0038479713764936205,
+      "FPR": 0.02797406185757818,
+      "alerts": 16985,
+      "positives": 12641,
+      "Wn": 0.7130348252908772,
+      "RPn": 0.12950024729663914,
+      "mixed_slots": 520
+    },
+    "CrossPeer [noTemporal]": {
+      "AP": 0.030265758456766868,
+      "AUROC": 0.6675235629081726,
+      "W": 0.8971774193548387,
+      "RPrec": 0.8790322580645161,
+      "mixed_groups": 124,
+      "threshold": 8.875493049621582,
+      "tp": 1,
+      "fp": 1234,
+      "fn": 12640,
+      "tn": 603898,
+      "precision": 0.0008097165991902834,
+      "recall": 7.910766553279013e-05,
+      "F1": 0.00014413375612568464,
+      "FPR": 0.0020392244997785606,
+      "alerts": 1235,
+      "positives": 12641,
+      "Wn": 0.8507235293440814,
+      "RPn": 0.22914525893840593,
+      "mixed_slots": 520
+    },
+    "Static": {
+      "AP": 0.029460039439074277,
+      "AUROC": 0.6315468549728394,
+      "W": 0.9892473118279569,
+      "RPrec": 0.9838709677419355,
+      "mixed_groups": 124,
+      "threshold": 97.6258544921875,
+      "tp": 104,
+      "fp": 29045,
+      "fn": 12537,
+      "tn": 576087,
+      "precision": 0.0035678753988129955,
+      "recall": 0.008227197215410173,
+      "F1": 0.004977267288825078,
+      "FPR": 0.04799779221723525,
+      "alerts": 29149,
+      "positives": 12641,
+      "Wn": 0.8539833293317779,
+      "RPn": 0.1653232569381035,
+      "mixed_slots": 520
+    },
+    "IForest": {
+      "AP": 0.024795824948176545,
+      "AUROC": 0.6102203130722046,
+      "W": 0.9177419354838711,
+      "RPrec": 0.8709677419354839,
+      "mixed_groups": 124,
+      "threshold": 0.5896751284599304,
+      "tp": 31,
+      "fp": 5691,
+      "fn": 12610,
+      "tn": 599441,
+      "precision": 0.00541768612373296,
+      "recall": 0.002452337631516494,
+      "F1": 0.0033763546261504113,
+      "FPR": 0.009404559666320736,
+      "alerts": 5722,
+      "positives": 12641,
+      "Wn": 0.7917004879720047,
+      "RPn": 0.0731012875401865,
+      "mixed_slots": 520
+    },
+    "kNN": {
+      "AP": 0.11576078000545603,
+      "AUROC": 0.8507221341133118,
+      "W": 0.9650537634408601,
+      "RPrec": 0.9354838709677419,
+      "mixed_groups": 124,
+      "threshold": 2.936081647872925,
+      "tp": 4322,
+      "fp": 41991,
+      "fn": 8319,
+      "tn": 563141,
+      "precision": 0.09332152959212316,
+      "recall": 0.3419033304327189,
+      "F1": 0.14662279065033756,
+      "FPR": 0.06939147161280514,
+      "alerts": 46313,
+      "positives": 12641,
+      "Wn": 0.9158548045344665,
+      "RPn": 0.36703279391710397,
+      "mixed_slots": 520
+    },
+    "AE": {
+      "AP": 0.060874475624993374,
+      "AUROC": 0.8208355903625488,
+      "W": 0.9190860215053763,
+      "RPrec": 0.8790322580645161,
+      "mixed_groups": 124,
+      "threshold": 0.6939882636070251,
+      "tp": 194,
+      "fp": 35590,
+      "fn": 12447,
+      "tn": 569542,
+      "precision": 0.00542141739324838,
+      "recall": 0.015346887113361284,
+      "F1": 0.008012390294269488,
+      "FPR": 0.05881361421970743,
+      "alerts": 35784,
+      "positives": 12641,
+      "Wn": 0.8441671690343389,
+      "RPn": 0.20144327612582663,
+      "mixed_slots": 520
+    },
+    "AE-flow": {
+      "AP": 0.026840519764734668,
+      "AUROC": 0.6442499160766602,
+      "W": 0.41276881720430103,
+      "RPrec": 0.33064516129032256,
+      "mixed_groups": 124,
+      "threshold": 0.8095695376396179,
+      "tp": 78,
+      "fp": 26416,
+      "fn": 12563,
+      "tn": 578716,
+      "precision": 0.002944062806673209,
+      "recall": 0.00617039791155763,
+      "F1": 0.003986201609812189,
+      "FPR": 0.04365328556414138,
+      "alerts": 26494,
+      "positives": 12641,
+      "Wn": 0.7678922540803897,
+      "RPn": 0.048080573592395114,
+      "mixed_slots": 520
+    }
+  },
+  "per_attack": {
+    "CrossPeer": {
+      "Bot": {
+        "AP": 0.016117012470304073,
+        "W": NaN,
+        "recall": 0.19783616692426584,
+        "positive_rows": 1294,
+        "mixed_groups": 0
+      },
+      "DDoS": {
+        "AP": 0.000261549912970684,
+        "W": NaN,
+        "recall": 0.041666666666666664,
+        "positive_rows": 24,
+        "mixed_groups": 0
+      },
+      "DoS GoldenEye": {
+        "AP": 3.354933086337437e-05,
+        "W": NaN,
+        "recall": 0.0,
+        "positive_rows": 8,
+        "mixed_groups": 0
+      },
+      "DoS Hulk": {
+        "AP": 0.00019989564681607077,
+        "W": NaN,
+        "recall": 0.047619047619047616,
+        "positive_rows": 21,
+        "mixed_groups": 0
+      },
+      "DoS Slowhttptest": {
+        "AP": 9.995073970908624e-05,
+        "W": NaN,
+        "recall": 0.0,
+        "positive_rows": 19,
+        "mixed_groups": 0
+      },
+      "DoS slowloris": {
+        "AP": 9.400275107665569e-05,
+        "W": NaN,
+        "recall": 0.0,
+        "positive_rows": 27,
+        "mixed_groups": 0
+      },
+      "FTP-Patator": {
+        "AP": 0.0004088159774430411,
+        "W": 0.6857142857142857,
+        "recall": 0.0,
+        "positive_rows": 64,
+        "mixed_groups": 35
+      },
+      "Heartbleed": {
+        "AP": 0.0001040376487177174,
+        "W": NaN,
+        "recall": 0.0,
+        "positive_rows": 11,
+        "mixed_groups": 0
+      },
+      "Infiltration": {
+        "AP": 0.0001893155584722508,
+        "W": 1.0,
+        "recall": 0.03571428571428571,
+        "positive_rows": 28,
+        "mixed_groups": 1
+      },
+      "PortScan": {
+        "AP": 0.02443625450436884,
+        "W": 0.7948717948717948,
+        "recall": 0.0005447612130016343,
+        "positive_rows": 11014,
+        "mixed_groups": 39
+      },
+      "SSH-Patator": {
+        "AP": 0.0004500402233263361,
+        "W": 0.7231292517006803,
+        "recall": 0.0,
+        "positive_rows": 63,
+        "mixed_groups": 49
+      },
+      "Web Attack - Brute Force": {
+        "AP": 7.392249808534324e-05,
+        "W": NaN,
+        "recall": 0.0,
+        "positive_rows": 44,
+        "mixed_groups": 0
+      },
+      "Web Attack - Sql Injection": {
+        "AP": 1.0148102196347161e-05,
+        "W": NaN,
+        "recall": 0.0,
+        "positive_rows": 3,
+        "mixed_groups": 0
+      },
+      "Web Attack - XSS": {
+        "AP": 2.6008527151703107e-05,
+        "W": NaN,
+        "recall": 0.0,
+        "positive_rows": 21,
+        "mixed_groups": 0
+      }
+    },
+    "PeerKernel": {
+      "Bot": {
+        "AP": 0.05308668665633475,
+        "W": NaN,
+        "recall": 0.312210200927357,
+        "positive_rows": 1294,
+        "mixed_groups": 0
+      },
+      "DDoS": {
+        "AP": 4.086073130493853e-05,
+        "W": NaN,
+        "recall": 0.0,
+        "positive_rows": 24,
+        "mixed_groups": 0
+      },
+      "DoS GoldenEye": {
+        "AP": 1.3620614800500558e-05,
+        "W": NaN,
+        "recall": 0.0,
+        "positive_rows": 8,
+        "mixed_groups": 0
+      },
+      "DoS Hulk": {
+        "AP": 3.5753322505184235e-05,
+        "W": NaN,
+        "recall": 0.0,
+        "positive_rows": 21,
+        "mixed_groups": 0
+      },
+      "DoS Slowhttptest": {
+        "AP": 3.2348354320037593e-05,
+        "W": NaN,
+        "recall": 0.0,
+        "positive_rows": 19,
+        "mixed_groups": 0
+      },
+      "DoS slowloris": {
+        "AP": 4.596808793184465e-05,
+        "W": NaN,
+        "recall": 0.0,
+        "positive_rows": 27,
+        "mixed_groups": 0
+      },
+      "FTP-Patator": {
+        "AP": 0.0005288029236393828,
+        "W": 0.44285714285714284,
+        "recall": 0.0,
+        "positive_rows": 64,
+        "mixed_groups": 35
+      },
+      "Heartbleed": {
+        "AP": 1.8728249691835165e-05,
+        "W": NaN,
+        "recall": 0.0,
+        "positive_rows": 11,
+        "mixed_groups": 0
+      },
+      "Infiltration": {
+        "AP": 4.8744090953967203e-05,
+        "W": 1.0,
+        "recall": 0.0,
+        "positive_rows": 28,
+        "mixed_groups": 1
+      },
+      "PortScan": {
+        "AP": 0.01834212284604073,
+        "W": 0.3717948717948718,
+        "recall": 0.0,
+        "positive_rows": 11014,
+        "mixed_groups": 39
+      },
+      "SSH-Patator": {
+        "AP": 0.0005067656349431321,
+        "W": 0.37414965986394555,
+        "recall": 0.0,
+        "positive_rows": 63,
+        "mixed_groups": 49
+      },
+      "Web Attack - Brute Force": {
+        "AP": 7.490879003576895e-05,
+        "W": NaN,
+        "recall": 0.0,
+        "positive_rows": 44,
+        "mixed_groups": 0
+      },
+      "Web Attack - Sql Injection": {
+        "AP": 5.107774032076821e-06,
+        "W": NaN,
+        "recall": 0.0,
+        "positive_rows": 3,
+        "mixed_groups": 0
+      },
+      "Web Attack - XSS": {
+        "AP": 3.5753322505184235e-05,
+        "W": NaN,
+        "recall": 0.0,
+        "positive_rows": 21,
+        "mixed_groups": 0
+      }
+    },
+    "Energy": {
+      "Bot": {
+        "AP": 0.0017531262928316685,
+        "W": NaN,
+        "recall": 0.0007727975270479134,
+        "positive_rows": 1294,
+        "mixed_groups": 0
+      },
+      "DDoS": {
+        "AP": 0.00036221335276537855,
+        "W": NaN,
+        "recall": 0.5416666666666666,
+        "positive_rows": 24,
+        "mixed_groups": 0
+      },
+      "DoS GoldenEye": {
+        "AP": 4.330156169738055e-05,
+        "W": NaN,
+        "recall": 0.0,
+        "positive_rows": 8,
+        "mixed_groups": 0
+      },
+      "DoS Hulk": {
+        "AP": 0.0002995978013410548,
+        "W": NaN,
+        "recall": 0.42857142857142855,
+        "positive_rows": 21,
+        "mixed_groups": 0
+      },
+      "DoS Slowhttptest": {
+        "AP": 0.00012300002944766027,
+        "W": NaN,
+        "recall": 0.3157894736842105,
+        "positive_rows": 19,
+        "mixed_groups": 0
+      },
+      "DoS slowloris": {
+        "AP": 0.00018769033417324733,
+        "W": NaN,
+        "recall": 0.2962962962962963,
+        "positive_rows": 27,
+        "mixed_groups": 0
+      },
+      "FTP-Patator": {
+        "AP": 0.0002653378730927706,
+        "W": 0.7,
+        "recall": 0.0,
+        "positive_rows": 64,
+        "mixed_groups": 35
+      },
+      "Heartbleed": {
+        "AP": 0.00044930112664354975,
+        "W": NaN,
+        "recall": 1.0,
+        "positive_rows": 11,
+        "mixed_groups": 0
+      },
+      "Infiltration": {
+        "AP": 0.0013969985672048324,
+        "W": 1.0,
+        "recall": 0.39285714285714285,
+        "positive_rows": 28,
+        "mixed_groups": 1
+      },
+      "PortScan": {
+        "AP": 0.029048121139376756,
+        "W": 0.9487179487179487,
+        "recall": 0.0006355547485019067,
+        "positive_rows": 11014,
+        "mixed_groups": 39
+      },
+      "SSH-Patator": {
+        "AP": 0.0002634322162859898,
+        "W": 0.8190476190476189,
+        "recall": 0.0,
+        "positive_rows": 63,
+        "mixed_groups": 49
+      },
+      "Web Attack - Brute Force": {
+        "AP": 0.00011554207076195191,
+        "W": NaN,
+        "recall": 0.11363636363636363,
+        "positive_rows": 44,
+        "mixed_groups": 0
+      },
+      "Web Attack - Sql Injection": {
+        "AP": 1.1751529864932387e-05,
+        "W": NaN,
+        "recall": 0.0,
+        "positive_rows": 3,
+        "mixed_groups": 0
+      },
+      "Web Attack - XSS": {
+        "AP": 2.7318286314629888e-05,
+        "W": NaN,
+        "recall": 0.0,
+        "positive_rows": 21,
+        "mixed_groups": 0
+      }
+    },
+    "Service": {
+      "Bot": {
+        "AP": 0.0018392079524150967,
+        "W": NaN,
+        "recall": 0.0007727975270479134,
+        "positive_rows": 1294,
+        "mixed_groups": 0
+      },
+      "DDoS": {
+        "AP": 0.0003669176185028784,
+        "W": NaN,
+        "recall": 0.5833333333333334,
+        "positive_rows": 24,
+        "mixed_groups": 0
+      },
+      "DoS GoldenEye": {
+        "AP": 4.6848231333645785e-05,
+        "W": NaN,
+        "recall": 0.0,
+        "positive_rows": 8,
+        "mixed_groups": 0
+      },
+      "DoS Hulk": {
+        "AP": 0.0003039274537300163,
+        "W": NaN,
+        "recall": 0.47619047619047616,
+        "positive_rows": 21,
+        "mixed_groups": 0
+      },
+      "DoS Slowhttptest": {
+        "AP": 0.0001272642982539158,
+        "W": NaN,
+        "recall": 0.3157894736842105,
+        "positive_rows": 19,
+        "mixed_groups": 0
+      },
+      "DoS slowloris": {
+        "AP": 0.00019621658721715991,
+        "W": NaN,
+        "recall": 0.2962962962962963,
+        "positive_rows": 27,
+        "mixed_groups": 0
+      },
+      "FTP-Patator": {
+        "AP": 0.00011486550011287886,
+        "W": 0.5,
+        "recall": 0.0,
+        "positive_rows": 64,
+        "mixed_groups": 35
+      },
+      "Heartbleed": {
+        "AP": 0.00045043646634925546,
+        "W": NaN,
+        "recall": 1.0,
+        "positive_rows": 11,
+        "mixed_groups": 0
+      },
+      "Infiltration": {
+        "AP": 0.0013936719457850525,
+        "W": 0.5,
+        "recall": 0.39285714285714285,
+        "positive_rows": 28,
+        "mixed_groups": 1
+      },
+      "PortScan": {
+        "AP": 0.031118155556306523,
+        "W": 0.5,
+        "recall": 0.0006355547485019067,
+        "positive_rows": 11014,
+        "mixed_groups": 39
+      },
+      "SSH-Patator": {
+        "AP": 7.514117620337371e-05,
+        "W": 0.5,
+        "recall": 0.0,
+        "positive_rows": 63,
+        "mixed_groups": 49
+      },
+      "Web Attack - Brute Force": {
+        "AP": 0.00012325501876882415,
+        "W": NaN,
+        "recall": 0.11363636363636363,
+        "positive_rows": 44,
+        "mixed_groups": 0
+      },
+      "Web Attack - Sql Injection": {
+        "AP": 1.283997347825655e-05,
+        "W": NaN,
+        "recall": 0.0,
+        "positive_rows": 3,
+        "mixed_groups": 0
+      },
+      "Web Attack - XSS": {
+        "AP": 2.86900536178305e-05,
+        "W": NaN,
+        "recall": 0.0,
+        "positive_rows": 21,
+        "mixed_groups": 0
+      }
+    },
+    "Late": {
+      "Bot": {
+        "AP": 0.0017813226022686261,
+        "W": NaN,
+        "recall": 0.0007727975270479134,
+        "positive_rows": 1294,
+        "mixed_groups": 0
+      },
+      "DDoS": {
+        "AP": 0.00036620138045809767,
+        "W": NaN,
+        "recall": 0.5833333333333334,
+        "positive_rows": 24,
+        "mixed_groups": 0
+      },
+      "DoS GoldenEye": {
+        "AP": 4.557698294852383e-05,
+        "W": NaN,
+        "recall": 0.0,
+        "positive_rows": 8,
+        "mixed_groups": 0
+      },
+      "DoS Hulk": {
+        "AP": 0.00030327935409725634,
+        "W": NaN,
+        "recall": 0.47619047619047616,
+        "positive_rows": 21,
+        "mixed_groups": 0
+      },
+      "DoS Slowhttptest": {
+        "AP": 0.00012564508077048705,
+        "W": NaN,
+        "recall": 0.3157894736842105,
+        "positive_rows": 19,
+        "mixed_groups": 0
+      },
+      "DoS slowloris": {
+        "AP": 0.0001930978171311017,
+        "W": NaN,
+        "recall": 0.2962962962962963,
+        "positive_rows": 27,
+        "mixed_groups": 0
+      },
+      "FTP-Patator": {
+        "AP": 0.00018964167338624214,
+        "W": 0.7,
+        "recall": 0.0,
+        "positive_rows": 64,
+        "mixed_groups": 35
+      },
+      "Heartbleed": {
+        "AP": 0.00045011102533859353,
+        "W": NaN,
+        "recall": 1.0,
+        "positive_rows": 11,
+        "mixed_groups": 0
+      },
+      "Infiltration": {
+        "AP": 0.0013978426862369894,
+        "W": 1.0,
+        "recall": 0.39285714285714285,
+        "positive_rows": 28,
+        "mixed_groups": 1
+      },
+      "PortScan": {
+        "AP": 0.030179859215184165,
+        "W": 0.9487179487179487,
+        "recall": 0.0006355547485019067,
+        "positive_rows": 11014,
+        "mixed_groups": 39
+      },
+      "SSH-Patator": {
+        "AP": 0.00015802422657479215,
+        "W": 0.8190476190476189,
+        "recall": 0.0,
+        "positive_rows": 63,
+        "mixed_groups": 49
+      },
+      "Web Attack - Brute Force": {
+        "AP": 0.000119443152990808,
+        "W": NaN,
+        "recall": 0.11363636363636363,
+        "positive_rows": 44,
+        "mixed_groups": 0
+      },
+      "Web Attack - Sql Injection": {
+        "AP": 1.2284756099951884e-05,
+        "W": NaN,
+        "recall": 0.0,
+        "positive_rows": 3,
+        "mixed_groups": 0
+      },
+      "Web Attack - XSS": {
+        "AP": 2.7734030219271227e-05,
+        "W": NaN,
+        "recall": 0.0,
+        "positive_rows": 21,
+        "mixed_groups": 0
+      }
+    },
+    "Signed": {
+      "Bot": {
+        "AP": 0.08648513659753278,
+        "W": NaN,
+        "recall": 0.31298299845440497,
+        "positive_rows": 1294,
+        "mixed_groups": 0
+      },
+      "DDoS": {
+        "AP": 4.1324163960507876e-05,
+        "W": NaN,
+        "recall": 0.0,
+        "positive_rows": 24,
+        "mixed_groups": 0
+      },
+      "DoS GoldenEye": {
+        "AP": 1.3775100816519102e-05,
+        "W": NaN,
+        "recall": 0.0,
+        "positive_rows": 8,
+        "mixed_groups": 0
+      },
+      "DoS Hulk": {
+        "AP": 3.6158830244623094e-05,
+        "W": NaN,
+        "recall": 0.0,
+        "positive_rows": 21,
+        "mixed_groups": 0
+      },
+      "DoS Slowhttptest": {
+        "AP": 3.2715244787514485e-05,
+        "W": NaN,
+        "recall": 0.0,
+        "positive_rows": 19,
+        "mixed_groups": 0
+      },
+      "DoS slowloris": {
+        "AP": 4.6489444313393953e-05,
+        "W": NaN,
+        "recall": 0.0,
+        "positive_rows": 27,
+        "mixed_groups": 0
+      },
+      "FTP-Patator": {
+        "AP": 6.579160158044771e-05,
+        "W": 0.3142857142857143,
+        "recall": 0.0,
+        "positive_rows": 64,
+        "mixed_groups": 35
+      },
+      "Heartbleed": {
+        "AP": 1.894066578162101e-05,
+        "W": NaN,
+        "recall": 0.0,
+        "positive_rows": 11,
+        "mixed_groups": 0
+      },
+      "Infiltration": {
+        "AP": 4.648457170542521e-05,
+        "W": 1.0,
+        "recall": 0.0,
+        "positive_rows": 28,
+        "mixed_groups": 1
+      },
+      "PortScan": {
+        "AP": 0.01854624014227487,
+        "W": 0.46153846153846156,
+        "recall": 0.0,
+        "positive_rows": 11014,
+        "mixed_groups": 39
+      },
+      "SSH-Patator": {
+        "AP": 5.5646039250778065e-05,
+        "W": 0.20408163265306123,
+        "recall": 0.0,
+        "positive_rows": 63,
+        "mixed_groups": 49
+      },
+      "Web Attack - Brute Force": {
+        "AP": 7.575835838524503e-05,
+        "W": NaN,
+        "recall": 0.0,
+        "positive_rows": 44,
+        "mixed_groups": 0
+      },
+      "Web Attack - Sql Injection": {
+        "AP": 5.16570728003127e-06,
+        "W": NaN,
+        "recall": 0.0,
+        "positive_rows": 3,
+        "mixed_groups": 0
+      },
+      "Web Attack - XSS": {
+        "AP": 3.6158830244623094e-05,
+        "W": NaN,
+        "recall": 0.0,
+        "positive_rows": 21,
+        "mixed_groups": 0
+      }
+    },
+    "Cosine": {
+      "Bot": {
+        "AP": 0.1172847699216748,
+        "W": NaN,
+        "recall": 0.3601236476043277,
+        "positive_rows": 1294,
+        "mixed_groups": 0
+      },
+      "DDoS": {
+        "AP": 4.126072134056084e-05,
+        "W": NaN,
+        "recall": 0.0,
+        "positive_rows": 24,
+        "mixed_groups": 0
+      },
+      "DoS GoldenEye": {
+        "AP": 1.3753952112177233e-05,
+        "W": NaN,
+        "recall": 0.0,
+        "positive_rows": 8,
+        "mixed_groups": 0
+      },
+      "DoS Hulk": {
+        "AP": 3.610331737910546e-05,
+        "W": NaN,
+        "recall": 0.0,
+        "positive_rows": 21,
+        "mixed_groups": 0
+      },
+      "DoS Slowhttptest": {
+        "AP": 3.266501851590786e-05,
+        "W": NaN,
+        "recall": 0.0,
+        "positive_rows": 19,
+        "mixed_groups": 0
+      },
+      "DoS slowloris": {
+        "AP": 4.6418072102738665e-05,
+        "W": NaN,
+        "recall": 0.0,
+        "positive_rows": 27,
+        "mixed_groups": 0
+      },
+      "FTP-Patator": {
+        "AP": 6.584075661509198e-05,
+        "W": 0.4142857142857143,
+        "recall": 0.0,
+        "positive_rows": 64,
+        "mixed_groups": 35
+      },
+      "Heartbleed": {
+        "AP": 1.8911586613347455e-05,
+        "W": NaN,
+        "recall": 0.0,
+        "positive_rows": 11,
+        "mixed_groups": 0
+      },
+      "Infiltration": {
+        "AP": 4.643233448317864e-05,
+        "W": 1.0,
+        "recall": 0.0,
+        "positive_rows": 28,
+        "mixed_groups": 1
+      },
+      "PortScan": {
+        "AP": 0.018518244967498456,
+        "W": 0.3076923076923077,
+        "recall": 0.0,
+        "positive_rows": 11014,
+        "mixed_groups": 39
+      },
+      "SSH-Patator": {
+        "AP": 5.562752254326081e-05,
+        "W": 0.22448979591836735,
+        "recall": 0.0,
+        "positive_rows": 63,
+        "mixed_groups": 49
+      },
+      "Web Attack - Brute Force": {
+        "AP": 7.564205491957014e-05,
+        "W": NaN,
+        "recall": 0.0,
+        "positive_rows": 44,
+        "mixed_groups": 0
+      },
+      "Web Attack - Sql Injection": {
+        "AP": 5.157776379447293e-06,
+        "W": NaN,
+        "recall": 0.0,
+        "positive_rows": 3,
+        "mixed_groups": 0
+      },
+      "Web Attack - XSS": {
+        "AP": 3.610331737910546e-05,
+        "W": NaN,
+        "recall": 0.0,
+        "positive_rows": 21,
+        "mixed_groups": 0
+      }
+    },
+    "Second": {
+      "Bot": {
+        "AP": 0.04990007382350887,
+        "W": NaN,
+        "recall": 0.312210200927357,
+        "positive_rows": 1294,
+        "mixed_groups": 0
+      },
+      "DDoS": {
+        "AP": 4.056671703700699e-05,
+        "W": NaN,
+        "recall": 0.0,
+        "positive_rows": 24,
+        "mixed_groups": 0
+      },
+      "DoS GoldenEye": {
+        "AP": 1.352260472412196e-05,
+        "W": NaN,
+        "recall": 0.0,
+        "positive_rows": 8,
+        "mixed_groups": 0
+      },
+      "DoS Hulk": {
+        "AP": 3.549605740219568e-05,
+        "W": NaN,
+        "recall": 0.0,
+        "positive_rows": 21,
+        "mixed_groups": 0
+      },
+      "DoS Slowhttptest": {
+        "AP": 3.211558907596689e-05,
+        "W": NaN,
+        "recall": 0.0,
+        "positive_rows": 19,
+        "mixed_groups": 0
+      },
+      "DoS slowloris": {
+        "AP": 4.563732524707541e-05,
+        "W": NaN,
+        "recall": 0.0,
+        "positive_rows": 27,
+        "mixed_groups": 0
+      },
+      "FTP-Patator": {
+        "AP": 0.0008634921326420638,
+        "W": 0.5,
+        "recall": 0.0,
+        "positive_rows": 64,
+        "mixed_groups": 35
+      },
+      "Heartbleed": {
+        "AP": 1.8593487208525958e-05,
+        "W": NaN,
+        "recall": 0.0,
+        "positive_rows": 11,
+        "mixed_groups": 0
+      },
+      "Infiltration": {
+        "AP": 5.001990680381586e-05,
+        "W": 1.0,
+        "recall": 0.0,
+        "positive_rows": 28,
+        "mixed_groups": 1
+      },
+      "PortScan": {
+        "AP": 0.018213219417305446,
+        "W": 0.41794871794871796,
+        "recall": 0.0,
+        "positive_rows": 11014,
+        "mixed_groups": 39
+      },
+      "SSH-Patator": {
+        "AP": 0.0012233183605548383,
+        "W": 0.5877551020408163,
+        "recall": 0.0,
+        "positive_rows": 63,
+        "mixed_groups": 49
+      },
+      "Web Attack - Brute Force": {
+        "AP": 7.436980045230361e-05,
+        "W": NaN,
+        "recall": 0.0,
+        "positive_rows": 44,
+        "mixed_groups": 0
+      },
+      "Web Attack - Sql Injection": {
+        "AP": 5.071019629916987e-06,
+        "W": NaN,
+        "recall": 0.0,
+        "positive_rows": 3,
+        "mixed_groups": 0
+      },
+      "Web Attack - XSS": {
+        "AP": 3.549605740219568e-05,
+        "W": NaN,
+        "recall": 0.0,
+        "positive_rows": 21,
+        "mixed_groups": 0
+      }
+    },
+    "Uncentered": {
+      "Bot": {
+        "AP": 0.051997157459405786,
+        "W": NaN,
+        "recall": 0.312210200927357,
+        "positive_rows": 1294,
+        "mixed_groups": 0
+      },
+      "DDoS": {
+        "AP": 4.0469513809378475e-05,
+        "W": NaN,
+        "recall": 0.0,
+        "positive_rows": 24,
+        "mixed_groups": 0
+      },
+      "DoS GoldenEye": {
+        "AP": 1.3490201897734152e-05,
+        "W": NaN,
+        "recall": 0.0,
+        "positive_rows": 8,
+        "mixed_groups": 0
+      },
+      "DoS Hulk": {
+        "AP": 3.541100371646915e-05,
+        "W": NaN,
+        "recall": 0.0,
+        "positive_rows": 21,
+        "mixed_groups": 0
+      },
+      "DoS Slowhttptest": {
+        "AP": 3.203863522158932e-05,
+        "W": NaN,
+        "recall": 0.0,
+        "positive_rows": 19,
+        "mixed_groups": 0
+      },
+      "DoS slowloris": {
+        "AP": 4.552797272368568e-05,
+        "W": NaN,
+        "recall": 0.0,
+        "positive_rows": 27,
+        "mixed_groups": 0
+      },
+      "FTP-Patator": {
+        "AP": 0.0005678813757120685,
+        "W": 0.45714285714285713,
+        "recall": 0.0,
+        "positive_rows": 64,
+        "mixed_groups": 35
+      },
+      "Heartbleed": {
+        "AP": 1.8548933773561362e-05,
+        "W": NaN,
+        "recall": 0.0,
+        "positive_rows": 11,
+        "mixed_groups": 0
+      },
+      "Infiltration": {
+        "AP": 4.853896464208071e-05,
+        "W": 1.0,
+        "recall": 0.0,
+        "positive_rows": 28,
+        "mixed_groups": 1
+      },
+      "PortScan": {
+        "AP": 0.01817032139095914,
+        "W": 0.3974358974358974,
+        "recall": 0.0,
+        "positive_rows": 11014,
+        "mixed_groups": 39
+      },
+      "SSH-Patator": {
+        "AP": 0.0006831333604270868,
+        "W": 0.3727891156462585,
+        "recall": 0.0,
+        "positive_rows": 63,
+        "mixed_groups": 49
+      },
+      "Web Attack - Brute Force": {
+        "AP": 7.419160656865505e-05,
+        "W": NaN,
+        "recall": 0.0,
+        "positive_rows": 44,
+        "mixed_groups": 0
+      },
+      "Web Attack - Sql Injection": {
+        "AP": 5.058868364872567e-06,
+        "W": NaN,
+        "recall": 0.0,
+        "positive_rows": 3,
+        "mixed_groups": 0
+      },
+      "Web Attack - XSS": {
+        "AP": 3.541100371646915e-05,
+        "W": NaN,
+        "recall": 0.0,
+        "positive_rows": 21,
+        "mixed_groups": 0
+      }
+    },
+    "Inclusive": {
+      "Bot": {
+        "AP": 0.0020061392167639957,
+        "W": NaN,
+        "recall": 0.012364760432766615,
+        "positive_rows": 1294,
+        "mixed_groups": 0
+      },
+      "DDoS": {
+        "AP": 0.00036556102094905004,
+        "W": NaN,
+        "recall": 0.5416666666666666,
+        "positive_rows": 24,
+        "mixed_groups": 0
+      },
+      "DoS GoldenEye": {
+        "AP": 4.409426084136999e-05,
+        "W": NaN,
+        "recall": 0.0,
+        "positive_rows": 8,
+        "mixed_groups": 0
+      },
+      "DoS Hulk": {
+        "AP": 0.0003027650568153566,
+        "W": NaN,
+        "recall": 0.42857142857142855,
+        "positive_rows": 21,
+        "mixed_groups": 0
+      },
+      "DoS Slowhttptest": {
+        "AP": 0.00012456311407997692,
+        "W": NaN,
+        "recall": 0.3157894736842105,
+        "positive_rows": 19,
+        "mixed_groups": 0
+      },
+      "DoS slowloris": {
+        "AP": 0.00018990161129166244,
+        "W": NaN,
+        "recall": 0.2962962962962963,
+        "positive_rows": 27,
+        "mixed_groups": 0
+      },
+      "FTP-Patator": {
+        "AP": 0.0002506848326292635,
+        "W": 0.6857142857142857,
+        "recall": 0.0,
+        "positive_rows": 64,
+        "mixed_groups": 35
+      },
+      "Heartbleed": {
+        "AP": 0.0004502745315635216,
+        "W": NaN,
+        "recall": 1.0,
+        "positive_rows": 11,
+        "mixed_groups": 0
+      },
+      "Infiltration": {
+        "AP": 0.0013986877211166506,
+        "W": 1.0,
+        "recall": 0.39285714285714285,
+        "positive_rows": 28,
+        "mixed_groups": 1
+      },
+      "PortScan": {
+        "AP": 0.029466443374558907,
+        "W": 0.9487179487179487,
+        "recall": 0.0006355547485019067,
+        "positive_rows": 11014,
+        "mixed_groups": 39
+      },
+      "SSH-Patator": {
+        "AP": 0.00021880005908938283,
+        "W": 0.780952380952381,
+        "recall": 0.0,
+        "positive_rows": 63,
+        "mixed_groups": 49
+      },
+      "Web Attack - Brute Force": {
+        "AP": 0.00011685019466597824,
+        "W": NaN,
+        "recall": 0.11363636363636363,
+        "positive_rows": 44,
+        "mixed_groups": 0
+      },
+      "Web Attack - Sql Injection": {
+        "AP": 1.188315336742418e-05,
+        "W": NaN,
+        "recall": 0.0,
+        "positive_rows": 3,
+        "mixed_groups": 0
+      },
+      "Web Attack - XSS": {
+        "AP": 2.7488420243100896e-05,
+        "W": NaN,
+        "recall": 0.0,
+        "positive_rows": 21,
+        "mixed_groups": 0
+      }
+    },
+    "CrossPeer-noStd": {
+      "Bot": {
+        "AP": 0.016256325490482223,
+        "W": NaN,
+        "recall": 0.21097372488408037,
+        "positive_rows": 1294,
+        "mixed_groups": 0
+      },
+      "DDoS": {
+        "AP": 0.0002614506294616858,
+        "W": NaN,
+        "recall": 0.041666666666666664,
+        "positive_rows": 24,
+        "mixed_groups": 0
+      },
+      "DoS GoldenEye": {
+        "AP": 3.3535557855705386e-05,
+        "W": NaN,
+        "recall": 0.0,
+        "positive_rows": 8,
+        "mixed_groups": 0
+      },
+      "DoS Hulk": {
+        "AP": 0.00019984969174448254,
+        "W": NaN,
+        "recall": 0.047619047619047616,
+        "positive_rows": 21,
+        "mixed_groups": 0
+      },
+      "DoS Slowhttptest": {
+        "AP": 9.990316869710819e-05,
+        "W": NaN,
+        "recall": 0.0,
+        "positive_rows": 19,
+        "mixed_groups": 0
+      },
+      "DoS slowloris": {
+        "AP": 9.4005678544386e-05,
+        "W": NaN,
+        "recall": 0.0,
+        "positive_rows": 27,
+        "mixed_groups": 0
+      },
+      "FTP-Patator": {
+        "AP": 0.0004312916528258905,
+        "W": 0.6714285714285714,
+        "recall": 0.0,
+        "positive_rows": 64,
+        "mixed_groups": 35
+      },
+      "Heartbleed": {
+        "AP": 0.00010397318108819727,
+        "W": NaN,
+        "recall": 0.0,
+        "positive_rows": 11,
+        "mixed_groups": 0
+      },
+      "Infiltration": {
+        "AP": 0.00019165988196574523,
+        "W": 1.0,
+        "recall": 0.03571428571428571,
+        "positive_rows": 28,
+        "mixed_groups": 1
+      },
+      "PortScan": {
+        "AP": 0.024432900493969758,
+        "W": 0.7999999999999999,
+        "recall": 0.0005447612130016343,
+        "positive_rows": 11014,
+        "mixed_groups": 39
+      },
+      "SSH-Patator": {
+        "AP": 0.0004647256979501262,
+        "W": 0.6993197278911565,
+        "recall": 0.0,
+        "positive_rows": 63,
+        "mixed_groups": 49
+      },
+      "Web Attack - Brute Force": {
+        "AP": 7.390898873349335e-05,
+        "W": NaN,
+        "recall": 0.0,
+        "positive_rows": 44,
+        "mixed_groups": 0
+      },
+      "Web Attack - Sql Injection": {
+        "AP": 1.014497630505803e-05,
+        "W": NaN,
+        "recall": 0.0,
+        "positive_rows": 3,
+        "mixed_groups": 0
+      },
+      "Web Attack - XSS": {
+        "AP": 2.6006056558308355e-05,
+        "W": NaN,
+        "recall": 0.0,
+        "positive_rows": 21,
+        "mixed_groups": 0
+      }
+    },
+    "CrossPeer-incl": {
+      "Bot": {
+        "AP": 0.001864509912853985,
+        "W": NaN,
+        "recall": 0.0007727975270479134,
+        "positive_rows": 1294,
+        "mixed_groups": 0
+      },
+      "DDoS": {
+        "AP": 0.0003593482679799352,
+        "W": NaN,
+        "recall": 0.5833333333333334,
+        "positive_rows": 24,
+        "mixed_groups": 0
+      },
+      "DoS GoldenEye": {
+        "AP": 4.3430507207199325e-05,
+        "W": NaN,
+        "recall": 0.0,
+        "positive_rows": 8,
+        "mixed_groups": 0
+      },
+      "DoS Hulk": {
+        "AP": 0.0002973452045606145,
+        "W": NaN,
+        "recall": 0.42857142857142855,
+        "positive_rows": 21,
+        "mixed_groups": 0
+      },
+      "DoS Slowhttptest": {
+        "AP": 0.00012221902685476268,
+        "W": NaN,
+        "recall": 0.3157894736842105,
+        "positive_rows": 19,
+        "mixed_groups": 0
+      },
+      "DoS slowloris": {
+        "AP": 0.00018744671742043702,
+        "W": NaN,
+        "recall": 0.2962962962962963,
+        "positive_rows": 27,
+        "mixed_groups": 0
+      },
+      "FTP-Patator": {
+        "AP": 0.00025722887684117245,
+        "W": 0.6857142857142857,
+        "recall": 0.0,
+        "positive_rows": 64,
+        "mixed_groups": 35
+      },
+      "Heartbleed": {
+        "AP": 0.00044807219992257404,
+        "W": NaN,
+        "recall": 1.0,
+        "positive_rows": 11,
+        "mixed_groups": 0
+      },
+      "Infiltration": {
+        "AP": 0.001395274652683833,
+        "W": 1.0,
+        "recall": 0.39285714285714285,
+        "positive_rows": 28,
+        "mixed_groups": 1
+      },
+      "PortScan": {
+        "AP": 0.029167352867809956,
+        "W": 0.9487179487179487,
+        "recall": 0.0006355547485019067,
+        "positive_rows": 11014,
+        "mixed_groups": 39
+      },
+      "SSH-Patator": {
+        "AP": 0.00024027346372272124,
+        "W": 0.7918367346938775,
+        "recall": 0.0,
+        "positive_rows": 63,
+        "mixed_groups": 49
+      },
+      "Web Attack - Brute Force": {
+        "AP": 0.00011561840533733716,
+        "W": NaN,
+        "recall": 0.11363636363636363,
+        "positive_rows": 44,
+        "mixed_groups": 0
+      },
+      "Web Attack - Sql Injection": {
+        "AP": 1.1771945923622855e-05,
+        "W": NaN,
+        "recall": 0.0,
+        "positive_rows": 3,
+        "mixed_groups": 0
+      },
+      "Web Attack - XSS": {
+        "AP": 2.7335872206747282e-05,
+        "W": NaN,
+        "recall": 0.0,
+        "positive_rows": 21,
+        "mixed_groups": 0
+      }
+    },
+    "CrossPeer-uncent": {
+      "Bot": {
+        "AP": 0.01559912689534565,
+        "W": NaN,
+        "recall": 0.19629057187017002,
+        "positive_rows": 1294,
+        "mixed_groups": 0
+      },
+      "DDoS": {
+        "AP": 0.00025074833629944675,
+        "W": NaN,
+        "recall": 0.041666666666666664,
+        "positive_rows": 24,
+        "mixed_groups": 0
+      },
+      "DoS GoldenEye": {
+        "AP": 3.247111754223595e-05,
+        "W": NaN,
+        "recall": 0.0,
+        "positive_rows": 8,
+        "mixed_groups": 0
+      },
+      "DoS Hulk": {
+        "AP": 0.0001798004529474567,
+        "W": NaN,
+        "recall": 0.0,
+        "positive_rows": 21,
+        "mixed_groups": 0
+      },
+      "DoS Slowhttptest": {
+        "AP": 9.608095610435074e-05,
+        "W": NaN,
+        "recall": 0.0,
+        "positive_rows": 19,
+        "mixed_groups": 0
+      },
+      "DoS slowloris": {
+        "AP": 9.171209281547904e-05,
+        "W": NaN,
+        "recall": 0.0,
+        "positive_rows": 27,
+        "mixed_groups": 0
+      },
+      "FTP-Patator": {
+        "AP": 0.0004169462283774464,
+        "W": 0.6857142857142857,
+        "recall": 0.0,
+        "positive_rows": 64,
+        "mixed_groups": 35
+      },
+      "Heartbleed": {
+        "AP": 9.94116201586065e-05,
+        "W": NaN,
+        "recall": 0.0,
+        "positive_rows": 11,
+        "mixed_groups": 0
+      },
+      "Infiltration": {
+        "AP": 0.00018330899228544966,
+        "W": 1.0,
+        "recall": 0.03571428571428571,
+        "positive_rows": 28,
+        "mixed_groups": 1
+      },
+      "PortScan": {
+        "AP": 0.024181306831684436,
+        "W": 0.8461538461538461,
+        "recall": 0.0006355547485019067,
+        "positive_rows": 11014,
+        "mixed_groups": 39
+      },
+      "SSH-Patator": {
+        "AP": 0.0004854482555740222,
+        "W": 0.7435374149659864,
+        "recall": 0.0,
+        "positive_rows": 63,
+        "mixed_groups": 49
+      },
+      "Web Attack - Brute Force": {
+        "AP": 7.358917732715088e-05,
+        "W": NaN,
+        "recall": 0.0,
+        "positive_rows": 44,
+        "mixed_groups": 0
+      },
+      "Web Attack - Sql Injection": {
+        "AP": 1.0026709635106328e-05,
+        "W": NaN,
+        "recall": 0.0,
+        "positive_rows": 3,
+        "mixed_groups": 0
+      },
+      "Web Attack - XSS": {
+        "AP": 2.6018873928787502e-05,
+        "W": NaN,
+        "recall": 0.0,
+        "positive_rows": 21,
+        "mixed_groups": 0
+      }
+    },
+    "CrossPeer [noWhiten]": {
+      "Bot": {
+        "AP": 0.003479558931880123,
+        "W": NaN,
+        "recall": 0.0038639876352395673,
+        "positive_rows": 1294,
+        "mixed_groups": 0
+      },
+      "DDoS": {
+        "AP": 0.00010015350068025338,
+        "W": NaN,
+        "recall": 0.0,
+        "positive_rows": 24,
+        "mixed_groups": 0
+      },
+      "DoS GoldenEye": {
+        "AP": 4.529802486095891e-05,
+        "W": NaN,
+        "recall": 0.0,
+        "positive_rows": 8,
+        "mixed_groups": 0
+      },
+      "DoS Hulk": {
+        "AP": 0.0001684032301848472,
+        "W": NaN,
+        "recall": 0.0,
+        "positive_rows": 21,
+        "mixed_groups": 0
+      },
+      "DoS Slowhttptest": {
+        "AP": 5.195864056440135e-05,
+        "W": NaN,
+        "recall": 0.0,
+        "positive_rows": 19,
+        "mixed_groups": 0
+      },
+      "DoS slowloris": {
+        "AP": 6.920887255492232e-05,
+        "W": NaN,
+        "recall": 0.0,
+        "positive_rows": 27,
+        "mixed_groups": 0
+      },
+      "FTP-Patator": {
+        "AP": 0.00017258648984467623,
+        "W": 0.5428571428571428,
+        "recall": 0.0,
+        "positive_rows": 64,
+        "mixed_groups": 35
+      },
+      "Heartbleed": {
+        "AP": 0.00011081643104770216,
+        "W": NaN,
+        "recall": 0.0,
+        "positive_rows": 11,
+        "mixed_groups": 0
+      },
+      "Infiltration": {
+        "AP": 0.0001544448194360474,
+        "W": 0.0,
+        "recall": 0.03571428571428571,
+        "positive_rows": 28,
+        "mixed_groups": 1
+      },
+      "PortScan": {
+        "AP": 0.010627392250319681,
+        "W": 0.8205128205128205,
+        "recall": 0.0,
+        "positive_rows": 11014,
+        "mixed_groups": 39
+      },
+      "SSH-Patator": {
+        "AP": 0.00011479381632792549,
+        "W": 0.45918367346938777,
+        "recall": 0.0,
+        "positive_rows": 63,
+        "mixed_groups": 49
+      },
+      "Web Attack - Brute Force": {
+        "AP": 4.754622410258942e-05,
+        "W": NaN,
+        "recall": 0.0,
+        "positive_rows": 44,
+        "mixed_groups": 0
+      },
+      "Web Attack - Sql Injection": {
+        "AP": 5.604487514767082e-06,
+        "W": NaN,
+        "recall": 0.0,
+        "positive_rows": 3,
+        "mixed_groups": 0
+      },
+      "Web Attack - XSS": {
+        "AP": 2.0133073683007597e-05,
+        "W": NaN,
+        "recall": 0.0,
+        "positive_rows": 21,
+        "mixed_groups": 0
+      }
+    },
+    "CrossPeer [noCount]": {
+      "Bot": {
+        "AP": 0.01631624872971029,
+        "W": NaN,
+        "recall": 0.19860896445131376,
+        "positive_rows": 1294,
+        "mixed_groups": 0
+      },
+      "DDoS": {
+        "AP": 0.0002714316478612351,
+        "W": NaN,
+        "recall": 0.08333333333333333,
+        "positive_rows": 24,
+        "mixed_groups": 0
+      },
+      "DoS GoldenEye": {
+        "AP": 3.4587401089653514e-05,
+        "W": NaN,
+        "recall": 0.0,
+        "positive_rows": 8,
+        "mixed_groups": 0
+      },
+      "DoS Hulk": {
+        "AP": 0.00024238153302888187,
+        "W": NaN,
+        "recall": 0.14285714285714285,
+        "positive_rows": 21,
+        "mixed_groups": 0
+      },
+      "DoS Slowhttptest": {
+        "AP": 0.0001019984291088429,
+        "W": NaN,
+        "recall": 0.0,
+        "positive_rows": 19,
+        "mixed_groups": 0
+      },
+      "DoS slowloris": {
+        "AP": 9.529127123504834e-05,
+        "W": NaN,
+        "recall": 0.0,
+        "positive_rows": 27,
+        "mixed_groups": 0
+      },
+      "FTP-Patator": {
+        "AP": 0.00042370200665555,
+        "W": 0.6428571428571429,
+        "recall": 0.0,
+        "positive_rows": 64,
+        "mixed_groups": 35
+      },
+      "Heartbleed": {
+        "AP": 0.00010241937536946093,
+        "W": NaN,
+        "recall": 0.0,
+        "positive_rows": 11,
+        "mixed_groups": 0
+      },
+      "Infiltration": {
+        "AP": 0.0005492415619684082,
+        "W": 1.0,
+        "recall": 0.2857142857142857,
+        "positive_rows": 28,
+        "mixed_groups": 1
+      },
+      "PortScan": {
+        "AP": 0.025219854991890504,
+        "W": 0.8461538461538461,
+        "recall": 0.0005447612130016343,
+        "positive_rows": 11014,
+        "mixed_groups": 39
+      },
+      "SSH-Patator": {
+        "AP": 0.00046070716053067673,
+        "W": 0.726530612244898,
+        "recall": 0.0,
+        "positive_rows": 63,
+        "mixed_groups": 49
+      },
+      "Web Attack - Brute Force": {
+        "AP": 7.485137249402665e-05,
+        "W": NaN,
+        "recall": 0.0,
+        "positive_rows": 44,
+        "mixed_groups": 0
+      },
+      "Web Attack - Sql Injection": {
+        "AP": 1.1153381681164955e-05,
+        "W": NaN,
+        "recall": 0.0,
+        "positive_rows": 3,
+        "mixed_groups": 0
+      },
+      "Web Attack - XSS": {
+        "AP": 2.6296902058680323e-05,
+        "W": NaN,
+        "recall": 0.0,
+        "positive_rows": 21,
+        "mixed_groups": 0
+      }
+    },
+    "CrossPeer [noProto]": {
+      "Bot": {
+        "AP": 0.011026059117667544,
+        "W": NaN,
+        "recall": 0.19629057187017002,
+        "positive_rows": 1294,
+        "mixed_groups": 0
+      },
+      "DDoS": {
+        "AP": 0.00022468623940559662,
+        "W": NaN,
+        "recall": 0.20833333333333334,
+        "positive_rows": 24,
+        "mixed_groups": 0
+      },
+      "DoS GoldenEye": {
+        "AP": 4.733019920754835e-05,
+        "W": NaN,
+        "recall": 0.0,
+        "positive_rows": 8,
+        "mixed_groups": 0
+      },
+      "DoS Hulk": {
+        "AP": 0.0006586820160967432,
+        "W": NaN,
+        "recall": 0.8571428571428571,
+        "positive_rows": 21,
+        "mixed_groups": 0
+      },
+      "DoS Slowhttptest": {
+        "AP": 8.818319382018247e-05,
+        "W": NaN,
+        "recall": 0.0,
+        "positive_rows": 19,
+        "mixed_groups": 0
+      },
+      "DoS slowloris": {
+        "AP": 6.659875781731522e-05,
+        "W": NaN,
+        "recall": 0.0,
+        "positive_rows": 27,
+        "mixed_groups": 0
+      },
+      "FTP-Patator": {
+        "AP": 0.00033029937318530323,
+        "W": 0.4714285714285714,
+        "recall": 0.0,
+        "positive_rows": 64,
+        "mixed_groups": 35
+      },
+      "Heartbleed": {
+        "AP": 9.473475643278137e-05,
+        "W": NaN,
+        "recall": 0.09090909090909091,
+        "positive_rows": 11,
+        "mixed_groups": 0
+      },
+      "Infiltration": {
+        "AP": 0.00041510849389843904,
+        "W": 1.0,
+        "recall": 0.2857142857142857,
+        "positive_rows": 28,
+        "mixed_groups": 1
+      },
+      "PortScan": {
+        "AP": 0.01473308207804452,
+        "W": 0.7692307692307693,
+        "recall": 0.0005447612130016343,
+        "positive_rows": 11014,
+        "mixed_groups": 39
+      },
+      "SSH-Patator": {
+        "AP": 0.0003337466432065118,
+        "W": 0.4591836734693877,
+        "recall": 0.0,
+        "positive_rows": 63,
+        "mixed_groups": 49
+      },
+      "Web Attack - Brute Force": {
+        "AP": 7.326102621434079e-05,
+        "W": NaN,
+        "recall": 0.0,
+        "positive_rows": 44,
+        "mixed_groups": 0
+      },
+      "Web Attack - Sql Injection": {
+        "AP": 1.0450736114485615e-05,
+        "W": NaN,
+        "recall": 0.0,
+        "positive_rows": 3,
+        "mixed_groups": 0
+      },
+      "Web Attack - XSS": {
+        "AP": 3.46887776322079e-05,
+        "W": NaN,
+        "recall": 0.0,
+        "positive_rows": 21,
+        "mixed_groups": 0
+      }
+    },
+    "CrossPeer [short]": {
+      "Bot": {
+        "AP": 0.004021067154484467,
+        "W": NaN,
+        "recall": 0.02241112828438949,
+        "positive_rows": 1294,
+        "mixed_groups": 0
+      },
+      "DDoS": {
+        "AP": 0.00010123894575370947,
+        "W": NaN,
+        "recall": 0.125,
+        "positive_rows": 24,
+        "mixed_groups": 0
+      },
+      "DoS GoldenEye": {
+        "AP": 2.9644274486013992e-05,
+        "W": NaN,
+        "recall": 0.0,
+        "positive_rows": 8,
+        "mixed_groups": 0
+      },
+      "DoS Hulk": {
+        "AP": 0.0014592492719901879,
+        "W": NaN,
+        "recall": 0.8571428571428571,
+        "positive_rows": 21,
+        "mixed_groups": 0
+      },
+      "DoS Slowhttptest": {
+        "AP": 8.271326257527147e-05,
+        "W": NaN,
+        "recall": 0.0,
+        "positive_rows": 19,
+        "mixed_groups": 0
+      },
+      "DoS slowloris": {
+        "AP": 6.511162931462725e-05,
+        "W": NaN,
+        "recall": 0.0,
+        "positive_rows": 27,
+        "mixed_groups": 0
+      },
+      "FTP-Patator": {
+        "AP": 0.00026769202407034406,
+        "W": 0.37142857142857144,
+        "recall": 0.0,
+        "positive_rows": 64,
+        "mixed_groups": 35
+      },
+      "Heartbleed": {
+        "AP": 7.396098070472479e-05,
+        "W": NaN,
+        "recall": 0.0,
+        "positive_rows": 11,
+        "mixed_groups": 0
+      },
+      "Infiltration": {
+        "AP": 0.00014261937965614634,
+        "W": 1.0,
+        "recall": 0.03571428571428571,
+        "positive_rows": 28,
+        "mixed_groups": 1
+      },
+      "PortScan": {
+        "AP": 0.013646537490135467,
+        "W": 0.6410256410256411,
+        "recall": 0.0005447612130016343,
+        "positive_rows": 11014,
+        "mixed_groups": 39
+      },
+      "SSH-Patator": {
+        "AP": 0.00020555137751140278,
+        "W": 0.3333333333333333,
+        "recall": 0.0,
+        "positive_rows": 63,
+        "mixed_groups": 49
+      },
+      "Web Attack - Brute Force": {
+        "AP": 7.237355355829974e-05,
+        "W": NaN,
+        "recall": 0.0,
+        "positive_rows": 44,
+        "mixed_groups": 0
+      },
+      "Web Attack - Sql Injection": {
+        "AP": 4.351281970370133e-06,
+        "W": NaN,
+        "recall": 0.0,
+        "positive_rows": 3,
+        "mixed_groups": 0
+      },
+      "Web Attack - XSS": {
+        "AP": 4.1561732069048845e-05,
+        "W": NaN,
+        "recall": 0.0,
+        "positive_rows": 21,
+        "mixed_groups": 0
+      }
+    },
+    "CrossPeer [noTemporal]": {
+      "Bot": {
+        "AP": 0.021226879821574954,
+        "W": NaN,
+        "recall": 0.0,
+        "positive_rows": 1294,
+        "mixed_groups": 0
+      },
+      "DDoS": {
+        "AP": 0.0015544509321019303,
+        "W": NaN,
+        "recall": 0.0,
+        "positive_rows": 24,
+        "mixed_groups": 0
+      },
+      "DoS GoldenEye": {
+        "AP": 0.00011714233415794636,
+        "W": NaN,
+        "recall": 0.0,
+        "positive_rows": 8,
+        "mixed_groups": 0
+      },
+      "DoS Hulk": {
+        "AP": 0.004739878341038597,
+        "W": NaN,
+        "recall": 0.0,
+        "positive_rows": 21,
+        "mixed_groups": 0
+      },
+      "DoS Slowhttptest": {
+        "AP": 0.00018369358326531413,
+        "W": NaN,
+        "recall": 0.0,
+        "positive_rows": 19,
+        "mixed_groups": 0
+      },
+      "DoS slowloris": {
+        "AP": 0.00017120666917689193,
+        "W": NaN,
+        "recall": 0.0,
+        "positive_rows": 27,
+        "mixed_groups": 0
+      },
+      "FTP-Patator": {
+        "AP": 0.0007642015397522086,
+        "W": 1.0,
+        "recall": 0.0,
+        "positive_rows": 64,
+        "mixed_groups": 35
+      },
+      "Heartbleed": {
+        "AP": 0.00018083634553643437,
+        "W": NaN,
+        "recall": 0.0,
+        "positive_rows": 11,
+        "mixed_groups": 0
+      },
+      "Infiltration": {
+        "AP": 0.00020776570556457134,
+        "W": 1.0,
+        "recall": 0.0,
+        "positive_rows": 28,
+        "mixed_groups": 1
+      },
+      "PortScan": {
+        "AP": 0.02513384299455887,
+        "W": 0.7115384615384616,
+        "recall": 9.079353550027238e-05,
+        "positive_rows": 11014,
+        "mixed_groups": 39
+      },
+      "SSH-Patator": {
+        "AP": 0.0009649207885801093,
+        "W": 0.9693877551020408,
+        "recall": 0.0,
+        "positive_rows": 63,
+        "mixed_groups": 49
+      },
+      "Web Attack - Brute Force": {
+        "AP": 0.00018584180548273947,
+        "W": NaN,
+        "recall": 0.0,
+        "positive_rows": 44,
+        "mixed_groups": 0
+      },
+      "Web Attack - Sql Injection": {
+        "AP": 5.287480119662194e-06,
+        "W": NaN,
+        "recall": 0.0,
+        "positive_rows": 3,
+        "mixed_groups": 0
+      },
+      "Web Attack - XSS": {
+        "AP": 9.871595735258862e-05,
+        "W": NaN,
+        "recall": 0.0,
+        "positive_rows": 21,
+        "mixed_groups": 0
+      }
+    },
+    "Static": {
+      "Bot": {
+        "AP": 0.002383644580634692,
+        "W": NaN,
+        "recall": 0.0,
+        "positive_rows": 1294,
+        "mixed_groups": 0
+      },
+      "DDoS": {
+        "AP": 0.5641911451206798,
+        "W": NaN,
+        "recall": 1.0,
+        "positive_rows": 24,
+        "mixed_groups": 0
+      },
+      "DoS GoldenEye": {
+        "AP": 0.001140211592106454,
+        "W": NaN,
+        "recall": 1.0,
+        "positive_rows": 8,
+        "mixed_groups": 0
+      },
+      "DoS Hulk": {
+        "AP": 0.8572231961252376,
+        "W": NaN,
+        "recall": 0.9047619047619048,
+        "positive_rows": 21,
+        "mixed_groups": 0
+      },
+      "DoS Slowhttptest": {
+        "AP": 0.0007286726010917648,
+        "W": NaN,
+        "recall": 0.42105263157894735,
+        "positive_rows": 19,
+        "mixed_groups": 0
+      },
+      "DoS slowloris": {
+        "AP": 0.0004120357025371094,
+        "W": NaN,
+        "recall": 0.7407407407407407,
+        "positive_rows": 27,
+        "mixed_groups": 0
+      },
+      "FTP-Patator": {
+        "AP": 0.0007407569901199296,
+        "W": 1.0,
+        "recall": 0.0,
+        "positive_rows": 64,
+        "mixed_groups": 35
+      },
+      "Heartbleed": {
+        "AP": 0.0004687799248001337,
+        "W": NaN,
+        "recall": 1.0,
+        "positive_rows": 11,
+        "mixed_groups": 0
+      },
+      "Infiltration": {
+        "AP": 0.0006986604748591843,
+        "W": 1.0,
+        "recall": 0.2857142857142857,
+        "positive_rows": 28,
+        "mixed_groups": 1
+      },
+      "PortScan": {
+        "AP": 0.023398935234396314,
+        "W": 0.9743589743589743,
+        "recall": 0.0005447612130016343,
+        "positive_rows": 11014,
+        "mixed_groups": 39
+      },
+      "SSH-Patator": {
+        "AP": 0.0006879862330719044,
+        "W": 0.9931972789115647,
+        "recall": 0.0,
+        "positive_rows": 63,
+        "mixed_groups": 49
+      },
+      "Web Attack - Brute Force": {
+        "AP": 0.00026911623905832177,
+        "W": NaN,
+        "recall": 0.0,
+        "positive_rows": 44,
+        "mixed_groups": 0
+      },
+      "Web Attack - Sql Injection": {
+        "AP": 6.17765189868547e-06,
+        "W": NaN,
+        "recall": 0.0,
+        "positive_rows": 3,
+        "mixed_groups": 0
+      },
+      "Web Attack - XSS": {
+        "AP": 0.00015215591056530502,
+        "W": NaN,
+        "recall": 0.0,
+        "positive_rows": 21,
+        "mixed_groups": 0
+      }
+    },
+    "IForest": {
+      "Bot": {
+        "AP": 0.0034102985576284716,
+        "W": NaN,
+        "recall": 0.0,
+        "positive_rows": 1294,
+        "mixed_groups": 0
+      },
+      "DDoS": {
+        "AP": 0.00023919691480690623,
+        "W": NaN,
+        "recall": 0.0,
+        "positive_rows": 24,
+        "mixed_groups": 0
+      },
+      "DoS GoldenEye": {
+        "AP": 8.484733069181093e-05,
+        "W": NaN,
+        "recall": 0.0,
+        "positive_rows": 8,
+        "mixed_groups": 0
+      },
+      "DoS Hulk": {
+        "AP": 0.00016078763883235682,
+        "W": NaN,
+        "recall": 0.0,
+        "positive_rows": 21,
+        "mixed_groups": 0
+      },
+      "DoS Slowhttptest": {
+        "AP": 0.0005674887008090337,
+        "W": NaN,
+        "recall": 0.15789473684210525,
+        "positive_rows": 19,
+        "mixed_groups": 0
+      },
+      "DoS slowloris": {
+        "AP": 0.00018334332741050242,
+        "W": NaN,
+        "recall": 0.0,
+        "positive_rows": 27,
+        "mixed_groups": 0
+      },
+      "FTP-Patator": {
+        "AP": 0.00030564650644393195,
+        "W": 0.9857142857142858,
+        "recall": 0.0,
+        "positive_rows": 64,
+        "mixed_groups": 35
+      },
+      "Heartbleed": {
+        "AP": 0.0035923987817150583,
+        "W": NaN,
+        "recall": 1.0,
+        "positive_rows": 11,
+        "mixed_groups": 0
+      },
+      "Infiltration": {
+        "AP": 0.004879742801006314,
+        "W": 1.0,
+        "recall": 0.39285714285714285,
+        "positive_rows": 28,
+        "mixed_groups": 1
+      },
+      "PortScan": {
+        "AP": 0.02173865336211629,
+        "W": 0.8846153846153846,
+        "recall": 0.0005447612130016343,
+        "positive_rows": 11014,
+        "mixed_groups": 39
+      },
+      "SSH-Patator": {
+        "AP": 0.0002267288173234096,
+        "W": 0.8938775510204081,
+        "recall": 0.0,
+        "positive_rows": 63,
+        "mixed_groups": 49
+      },
+      "Web Attack - Brute Force": {
+        "AP": 0.0002737360351283939,
+        "W": NaN,
+        "recall": 0.0,
+        "positive_rows": 44,
+        "mixed_groups": 0
+      },
+      "Web Attack - Sql Injection": {
+        "AP": 1.1211629653330912e-05,
+        "W": NaN,
+        "recall": 0.0,
+        "positive_rows": 3,
+        "mixed_groups": 0
+      },
+      "Web Attack - XSS": {
+        "AP": 0.00022195106784134093,
+        "W": NaN,
+        "recall": 0.0,
+        "positive_rows": 21,
+        "mixed_groups": 0
+      }
+    },
+    "kNN": {
+      "Bot": {
+        "AP": 0.0025417497784208263,
+        "W": NaN,
+        "recall": 0.0,
+        "positive_rows": 1294,
+        "mixed_groups": 0
+      },
+      "DDoS": {
+        "AP": 0.004132642097853466,
+        "W": NaN,
+        "recall": 1.0,
+        "positive_rows": 24,
+        "mixed_groups": 0
+      },
+      "DoS GoldenEye": {
+        "AP": 0.0016361879453773447,
+        "W": NaN,
+        "recall": 1.0,
+        "positive_rows": 8,
+        "mixed_groups": 0
+      },
+      "DoS Hulk": {
+        "AP": 0.06962526240394491,
+        "W": NaN,
+        "recall": 1.0,
+        "positive_rows": 21,
+        "mixed_groups": 0
+      },
+      "DoS Slowhttptest": {
+        "AP": 0.21283720829593195,
+        "W": NaN,
+        "recall": 1.0,
+        "positive_rows": 19,
+        "mixed_groups": 0
+      },
+      "DoS slowloris": {
+        "AP": 0.004505147676996152,
+        "W": NaN,
+        "recall": 0.8888888888888888,
+        "positive_rows": 27,
+        "mixed_groups": 0
+      },
+      "FTP-Patator": {
+        "AP": 0.0015546516248201112,
+        "W": 1.0,
+        "recall": 0.984375,
+        "positive_rows": 64,
+        "mixed_groups": 35
+      },
+      "Heartbleed": {
+        "AP": 0.00010397977876459696,
+        "W": NaN,
+        "recall": 0.09090909090909091,
+        "positive_rows": 11,
+        "mixed_groups": 0
+      },
+      "Infiltration": {
+        "AP": 0.0010363069041314668,
+        "W": 0.0,
+        "recall": 0.75,
+        "positive_rows": 28,
+        "mixed_groups": 1
+      },
+      "PortScan": {
+        "AP": 0.11594864740967498,
+        "W": 1.0,
+        "recall": 0.3651715997820955,
+        "positive_rows": 11014,
+        "mixed_groups": 39
+      },
+      "SSH-Patator": {
+        "AP": 0.0007954706215017967,
+        "W": 0.9319727891156462,
+        "recall": 0.9523809523809523,
+        "positive_rows": 63,
+        "mixed_groups": 49
+      },
+      "Web Attack - Brute Force": {
+        "AP": 0.000832293107300752,
+        "W": NaN,
+        "recall": 0.8863636363636364,
+        "positive_rows": 44,
+        "mixed_groups": 0
+      },
+      "Web Attack - Sql Injection": {
+        "AP": 2.823153623874104e-05,
+        "W": NaN,
+        "recall": 0.0,
+        "positive_rows": 3,
+        "mixed_groups": 0
+      },
+      "Web Attack - XSS": {
+        "AP": 0.0003429308450229246,
+        "W": NaN,
+        "recall": 0.9523809523809523,
+        "positive_rows": 21,
+        "mixed_groups": 0
+      }
+    },
+    "AE": {
+      "Bot": {
+        "AP": 0.002433324004969101,
+        "W": NaN,
+        "recall": 0.0,
+        "positive_rows": 1294,
+        "mixed_groups": 0
+      },
+      "DDoS": {
+        "AP": 0.0004753114892716078,
+        "W": NaN,
+        "recall": 1.0,
+        "positive_rows": 24,
+        "mixed_groups": 0
+      },
+      "DoS GoldenEye": {
+        "AP": 0.00016573897709687234,
+        "W": NaN,
+        "recall": 1.0,
+        "positive_rows": 8,
+        "mixed_groups": 0
+      },
+      "DoS Hulk": {
+        "AP": 0.00041205632446798075,
+        "W": NaN,
+        "recall": 0.9047619047619048,
+        "positive_rows": 21,
+        "mixed_groups": 0
+      },
+      "DoS Slowhttptest": {
+        "AP": 0.00029485893957137497,
+        "W": NaN,
+        "recall": 0.8421052631578947,
+        "positive_rows": 19,
+        "mixed_groups": 0
+      },
+      "DoS slowloris": {
+        "AP": 0.0002989705237916247,
+        "W": NaN,
+        "recall": 0.5185185185185185,
+        "positive_rows": 27,
+        "mixed_groups": 0
+      },
+      "FTP-Patator": {
+        "AP": 0.0010102834906843996,
+        "W": 1.0,
+        "recall": 0.953125,
+        "positive_rows": 64,
+        "mixed_groups": 35
+      },
+      "Heartbleed": {
+        "AP": 5.3845603287140686e-05,
+        "W": NaN,
+        "recall": 0.0,
+        "positive_rows": 11,
+        "mixed_groups": 0
+      },
+      "Infiltration": {
+        "AP": 0.00015198540174929067,
+        "W": 0.0,
+        "recall": 0.2857142857142857,
+        "positive_rows": 28,
+        "mixed_groups": 1
+      },
+      "PortScan": {
+        "AP": 0.0590965725775428,
+        "W": 0.9871794871794872,
+        "recall": 0.001452696568004358,
+        "positive_rows": 11014,
+        "mixed_groups": 39
+      },
+      "SSH-Patator": {
+        "AP": 0.0004349972392623283,
+        "W": 0.8258503401360544,
+        "recall": 0.0,
+        "positive_rows": 63,
+        "mixed_groups": 49
+      },
+      "Web Attack - Brute Force": {
+        "AP": 0.0004932634749269811,
+        "W": NaN,
+        "recall": 0.22727272727272727,
+        "positive_rows": 44,
+        "mixed_groups": 0
+      },
+      "Web Attack - Sql Injection": {
+        "AP": 1.0735591999130684e-05,
+        "W": NaN,
+        "recall": 0.0,
+        "positive_rows": 3,
+        "mixed_groups": 0
+      },
+      "Web Attack - XSS": {
+        "AP": 0.00027602755392666764,
+        "W": NaN,
+        "recall": 0.8571428571428571,
+        "positive_rows": 21,
+        "mixed_groups": 0
+      }
+    },
+    "AE-flow": {
+      "Bot": {
+        "AP": 0.0016591797851612904,
+        "W": NaN,
+        "recall": 0.0,
+        "positive_rows": 1294,
+        "mixed_groups": 0
+      },
+      "DDoS": {
+        "AP": 0.0005402763031340898,
+        "W": NaN,
+        "recall": 0.875,
+        "positive_rows": 24,
+        "mixed_groups": 0
+      },
+      "DoS GoldenEye": {
+        "AP": 0.00010381912766676174,
+        "W": NaN,
+        "recall": 0.5,
+        "positive_rows": 8,
+        "mixed_groups": 0
+      },
+      "DoS Hulk": {
+        "AP": 0.001603483894779364,
+        "W": NaN,
+        "recall": 0.8571428571428571,
+        "positive_rows": 21,
+        "mixed_groups": 0
+      },
+      "DoS Slowhttptest": {
+        "AP": 0.000353048614788046,
+        "W": NaN,
+        "recall": 0.5789473684210527,
+        "positive_rows": 19,
+        "mixed_groups": 0
+      },
+      "DoS slowloris": {
+        "AP": 0.00038796200523710724,
+        "W": NaN,
+        "recall": 0.37037037037037035,
+        "positive_rows": 27,
+        "mixed_groups": 0
+      },
+      "FTP-Patator": {
+        "AP": 0.00034015151719045573,
+        "W": 0.2857142857142857,
+        "recall": 0.0,
+        "positive_rows": 64,
+        "mixed_groups": 35
+      },
+      "Heartbleed": {
+        "AP": 0.0001208018430717639,
+        "W": NaN,
+        "recall": 0.0,
+        "positive_rows": 11,
+        "mixed_groups": 0
+      },
+      "Infiltration": {
+        "AP": 0.0007737789157564788,
+        "W": 0.0,
+        "recall": 0.2857142857142857,
+        "positive_rows": 28,
+        "mixed_groups": 1
+      },
+      "PortScan": {
+        "AP": 0.024905201891549118,
+        "W": 0.4166666666666667,
+        "recall": 0.0005447612130016343,
+        "positive_rows": 11014,
+        "mixed_groups": 39
+      },
+      "SSH-Patator": {
+        "AP": 0.00019354349032171318,
+        "W": 0.508843537414966,
+        "recall": 0.0,
+        "positive_rows": 63,
+        "mixed_groups": 49
+      },
+      "Web Attack - Brute Force": {
+        "AP": 0.00027597790745615997,
+        "W": NaN,
+        "recall": 0.0,
+        "positive_rows": 44,
+        "mixed_groups": 0
+      },
+      "Web Attack - Sql Injection": {
+        "AP": 7.563253870952394e-06,
+        "W": NaN,
+        "recall": 0.0,
+        "positive_rows": 3,
+        "mixed_groups": 0
+      },
+      "Web Attack - XSS": {
+        "AP": 0.00010294332477700427,
+        "W": NaN,
+        "recall": 0.0,
+        "positive_rows": 21,
+        "mixed_groups": 0
+      }
+    }
+  },
+  "group_buckets": {
+    "CrossPeer": {
+      "1": {
+        "W": 0.7373655913978495,
+        "RPrec": 0.6774193548387096,
+        "groups": 124
+      },
+      "2-4": {
+        "W": NaN,
+        "RPrec": NaN,
+        "groups": 0
+      },
+      "5-9": {
+        "W": NaN,
+        "RPrec": NaN,
+        "groups": 0
+      },
+      "10+": {
+        "W": NaN,
+        "RPrec": NaN,
+        "groups": 0
+      }
+    },
+    "PeerKernel": {
+      "1": {
+        "W": 0.3978494623655914,
+        "RPrec": 0.3346774193548387,
+        "groups": 124
+      },
+      "2-4": {
+        "W": NaN,
+        "RPrec": NaN,
+        "groups": 0
+      },
+      "5-9": {
+        "W": NaN,
+        "RPrec": NaN,
+        "groups": 0
+      },
+      "10+": {
+        "W": NaN,
+        "RPrec": NaN,
+        "groups": 0
+      }
+    },
+    "Energy": {
+      "1": {
+        "W": 0.8276881720430107,
+        "RPrec": 0.7661290322580645,
+        "groups": 124
+      },
+      "2-4": {
+        "W": NaN,
+        "RPrec": NaN,
+        "groups": 0
+      },
+      "5-9": {
+        "W": NaN,
+        "RPrec": NaN,
+        "groups": 0
+      },
+      "10+": {
+        "W": NaN,
+        "RPrec": NaN,
+        "groups": 0
+      }
+    },
+    "Service": {
+      "1": {
+        "W": 0.5,
+        "RPrec": 0.41559139784946236,
+        "groups": 124
+      },
+      "2-4": {
+        "W": NaN,
+        "RPrec": NaN,
+        "groups": 0
+      },
+      "5-9": {
+        "W": NaN,
+        "RPrec": NaN,
+        "groups": 0
+      },
+      "10+": {
+        "W": NaN,
+        "RPrec": NaN,
+        "groups": 0
+      }
+    },
+    "Late": {
+      "1": {
+        "W": 0.8276881720430107,
+        "RPrec": 0.7661290322580645,
+        "groups": 124
+      },
+      "2-4": {
+        "W": NaN,
+        "RPrec": NaN,
+        "groups": 0
+      },
+      "5-9": {
+        "W": NaN,
+        "RPrec": NaN,
+        "groups": 0
+      },
+      "10+": {
+        "W": NaN,
+        "RPrec": NaN,
+        "groups": 0
+      }
+    },
+    "Signed": {
+      "1": {
+        "W": 0.3225806451612903,
+        "RPrec": 0.3185483870967742,
+        "groups": 124
+      },
+      "2-4": {
+        "W": NaN,
+        "RPrec": NaN,
+        "groups": 0
+      },
+      "5-9": {
+        "W": NaN,
+        "RPrec": NaN,
+        "groups": 0
+      },
+      "10+": {
+        "W": NaN,
+        "RPrec": NaN,
+        "groups": 0
+      }
+    },
+    "Cosine": {
+      "1": {
+        "W": 0.31048387096774194,
+        "RPrec": 0.3064516129032258,
+        "groups": 124
+      },
+      "2-4": {
+        "W": NaN,
+        "RPrec": NaN,
+        "groups": 0
+      },
+      "5-9": {
+        "W": NaN,
+        "RPrec": NaN,
+        "groups": 0
+      },
+      "10+": {
+        "W": NaN,
+        "RPrec": NaN,
+        "groups": 0
+      }
+    },
+    "Second": {
+      "1": {
+        "W": 0.5129032258064515,
+        "RPrec": 0.4637096774193548,
+        "groups": 124
+      },
+      "2-4": {
+        "W": NaN,
+        "RPrec": NaN,
+        "groups": 0
+      },
+      "5-9": {
+        "W": NaN,
+        "RPrec": NaN,
+        "groups": 0
+      },
+      "10+": {
+        "W": NaN,
+        "RPrec": NaN,
+        "groups": 0
+      }
+    },
+    "Uncentered": {
+      "1": {
+        "W": 0.40940860215053765,
+        "RPrec": 0.3467741935483871,
+        "groups": 124
+      },
+      "2-4": {
+        "W": NaN,
+        "RPrec": NaN,
+        "groups": 0
+      },
+      "5-9": {
+        "W": NaN,
+        "RPrec": NaN,
+        "groups": 0
+      },
+      "10+": {
+        "W": NaN,
+        "RPrec": NaN,
+        "groups": 0
+      }
+    },
+    "Inclusive": {
+      "1": {
+        "W": 0.8086021505376345,
+        "RPrec": 0.75,
+        "groups": 124
+      },
+      "2-4": {
+        "W": NaN,
+        "RPrec": NaN,
+        "groups": 0
+      },
+      "5-9": {
+        "W": NaN,
+        "RPrec": NaN,
+        "groups": 0
+      },
+      "10+": {
+        "W": NaN,
+        "RPrec": NaN,
+        "groups": 0
+      }
+    },
+    "CrossPeer-noStd": {
+      "1": {
+        "W": 0.7255376344086022,
+        "RPrec": 0.6532258064516129,
+        "groups": 124
+      },
+      "2-4": {
+        "W": NaN,
+        "RPrec": NaN,
+        "groups": 0
+      },
+      "5-9": {
+        "W": NaN,
+        "RPrec": NaN,
+        "groups": 0
+      },
+      "10+": {
+        "W": NaN,
+        "RPrec": NaN,
+        "groups": 0
+      }
+    },
+    "CrossPeer-incl": {
+      "1": {
+        "W": 0.8129032258064517,
+        "RPrec": 0.75,
+        "groups": 124
+      },
+      "2-4": {
+        "W": NaN,
+        "RPrec": NaN,
+        "groups": 0
+      },
+      "5-9": {
+        "W": NaN,
+        "RPrec": NaN,
+        "groups": 0
+      },
+      "10+": {
+        "W": NaN,
+        "RPrec": NaN,
+        "groups": 0
+      }
+    },
+    "CrossPeer-uncent": {
+      "1": {
+        "W": 0.7615591397849463,
+        "RPrec": 0.7016129032258065,
+        "groups": 124
+      },
+      "2-4": {
+        "W": NaN,
+        "RPrec": NaN,
+        "groups": 0
+      },
+      "5-9": {
+        "W": NaN,
+        "RPrec": NaN,
+        "groups": 0
+      },
+      "10+": {
+        "W": NaN,
+        "RPrec": NaN,
+        "groups": 0
+      }
+    },
+    "CrossPeer [noWhiten]": {
+      "1": {
+        "W": 0.592741935483871,
+        "RPrec": 0.5241935483870968,
+        "groups": 124
+      },
+      "2-4": {
+        "W": NaN,
+        "RPrec": NaN,
+        "groups": 0
+      },
+      "5-9": {
+        "W": NaN,
+        "RPrec": NaN,
+        "groups": 0
+      },
+      "10+": {
+        "W": NaN,
+        "RPrec": NaN,
+        "groups": 0
+      }
+    },
+    "CrossPeer [noCount]": {
+      "1": {
+        "W": 0.7427419354838709,
+        "RPrec": 0.6854838709677419,
+        "groups": 124
+      },
+      "2-4": {
+        "W": NaN,
+        "RPrec": NaN,
+        "groups": 0
+      },
+      "5-9": {
+        "W": NaN,
+        "RPrec": NaN,
+        "groups": 0
+      },
+      "10+": {
+        "W": NaN,
+        "RPrec": NaN,
+        "groups": 0
+      }
+    },
+    "CrossPeer [noProto]": {
+      "1": {
+        "W": 0.5645161290322581,
+        "RPrec": 0.5080645161290323,
+        "groups": 124
+      },
+      "2-4": {
+        "W": NaN,
+        "RPrec": NaN,
+        "groups": 0
+      },
+      "5-9": {
+        "W": NaN,
+        "RPrec": NaN,
+        "groups": 0
+      },
+      "10+": {
+        "W": NaN,
+        "RPrec": NaN,
+        "groups": 0
+      }
+    },
+    "CrossPeer [short]": {
+      "1": {
+        "W": 0.4462365591397849,
+        "RPrec": 0.41935483870967744,
+        "groups": 124
+      },
+      "2-4": {
+        "W": NaN,
+        "RPrec": NaN,
+        "groups": 0
+      },
+      "5-9": {
+        "W": NaN,
+        "RPrec": NaN,
+        "groups": 0
+      },
+      "10+": {
+        "W": NaN,
+        "RPrec": NaN,
+        "groups": 0
+      }
+    },
+    "CrossPeer [noTemporal]": {
+      "1": {
+        "W": 0.8971774193548387,
+        "RPrec": 0.8790322580645161,
+        "groups": 124
+      },
+      "2-4": {
+        "W": NaN,
+        "RPrec": NaN,
+        "groups": 0
+      },
+      "5-9": {
+        "W": NaN,
+        "RPrec": NaN,
+        "groups": 0
+      },
+      "10+": {
+        "W": NaN,
+        "RPrec": NaN,
+        "groups": 0
+      }
+    },
+    "Static": {
+      "1": {
+        "W": 0.9892473118279569,
+        "RPrec": 0.9838709677419355,
+        "groups": 124
+      },
+      "2-4": {
+        "W": NaN,
+        "RPrec": NaN,
+        "groups": 0
+      },
+      "5-9": {
+        "W": NaN,
+        "RPrec": NaN,
+        "groups": 0
+      },
+      "10+": {
+        "W": NaN,
+        "RPrec": NaN,
+        "groups": 0
+      }
+    },
+    "IForest": {
+      "1": {
+        "W": 0.9177419354838711,
+        "RPrec": 0.8709677419354839,
+        "groups": 124
+      },
+      "2-4": {
+        "W": NaN,
+        "RPrec": NaN,
+        "groups": 0
+      },
+      "5-9": {
+        "W": NaN,
+        "RPrec": NaN,
+        "groups": 0
+      },
+      "10+": {
+        "W": NaN,
+        "RPrec": NaN,
+        "groups": 0
+      }
+    },
+    "kNN": {
+      "1": {
+        "W": 0.9650537634408601,
+        "RPrec": 0.9354838709677419,
+        "groups": 124
+      },
+      "2-4": {
+        "W": NaN,
+        "RPrec": NaN,
+        "groups": 0
+      },
+      "5-9": {
+        "W": NaN,
+        "RPrec": NaN,
+        "groups": 0
+      },
+      "10+": {
+        "W": NaN,
+        "RPrec": NaN,
+        "groups": 0
+      }
+    },
+    "AE": {
+      "1": {
+        "W": 0.9190860215053763,
+        "RPrec": 0.8790322580645161,
+        "groups": 124
+      },
+      "2-4": {
+        "W": NaN,
+        "RPrec": NaN,
+        "groups": 0
+      },
+      "5-9": {
+        "W": NaN,
+        "RPrec": NaN,
+        "groups": 0
+      },
+      "10+": {
+        "W": NaN,
+        "RPrec": NaN,
+        "groups": 0
+      }
+    },
+    "AE-flow": {
+      "1": {
+        "W": 0.41276881720430103,
+        "RPrec": 0.33064516129032256,
+        "groups": 124
+      },
+      "2-4": {
+        "W": NaN,
+        "RPrec": NaN,
+        "groups": 0
+      },
+      "5-9": {
+        "W": NaN,
+        "RPrec": NaN,
+        "groups": 0
+      },
+      "10+": {
+        "W": NaN,
+        "RPrec": NaN,
+        "groups": 0
+      }
+    }
+  },
+  "episodes": {
+    "CrossPeer": {
+      "0-5": {
+        "recall": 0.0007421150278293135,
+        "W": 0.8170731707317073,
+        "positive_rows": 10780,
+        "groups": 41
+      },
+      "5-10": {
+        "recall": 0.0009560229445506692,
+        "W": 0.7857142857142857,
+        "positive_rows": 1046,
+        "groups": 14
+      },
+      "10-20": {
+        "recall": 0.0,
+        "W": 0.8452380952380951,
+        "positive_rows": 97,
+        "groups": 14
+      },
+      "20-40": {
+        "recall": 0.0,
+        "W": 0.6975308641975309,
+        "positive_rows": 172,
+        "groups": 27
+      },
+      "40-100000": {
+        "recall": 0.46886446886446886,
+        "W": 0.5809523809523809,
+        "positive_rows": 546,
+        "groups": 28
+      }
+    },
+    "CrossPeer [ungated]": {
+      "0-5": {
+        "recall": 0.0002782931354359926,
+        "W": 0.8170731707317073,
+        "positive_rows": 10780,
+        "groups": 41
+      },
+      "5-10": {
+        "recall": 0.0009560229445506692,
+        "W": 0.7857142857142857,
+        "positive_rows": 1046,
+        "groups": 14
+      },
+      "10-20": {
+        "recall": 0.0,
+        "W": 0.7738095238095237,
+        "positive_rows": 97,
+        "groups": 14
+      },
+      "20-40": {
+        "recall": 0.0,
+        "W": 0.7469135802469135,
+        "positive_rows": 172,
+        "groups": 27
+      },
+      "40-100000": {
+        "recall": 0.05311355311355311,
+        "W": 0.557142857142857,
+        "positive_rows": 546,
+        "groups": 28
+      }
+    },
+    "PeerKernel": {
+      "0-5": {
+        "recall": 0.0,
+        "W": 0.4430894308943089,
+        "positive_rows": 10780,
+        "groups": 41
+      },
+      "5-10": {
+        "recall": 0.0,
+        "W": 0.42857142857142855,
+        "positive_rows": 1046,
+        "groups": 14
+      },
+      "10-20": {
+        "recall": 0.0,
+        "W": 0.34523809523809523,
+        "positive_rows": 97,
+        "groups": 14
+      },
+      "20-40": {
+        "recall": 0.0,
+        "W": 0.38271604938271603,
+        "positive_rows": 172,
+        "groups": 27
+      },
+      "40-100000": {
+        "recall": 0.73992673992674,
+        "W": 0.35714285714285715,
+        "positive_rows": 546,
+        "groups": 28
+      }
+    },
+    "PeerKernel [ungated]": {
+      "0-5": {
+        "recall": 0.0,
+        "W": 0.4308943089430894,
+        "positive_rows": 10780,
+        "groups": 41
+      },
+      "5-10": {
+        "recall": 0.0,
+        "W": 0.42857142857142855,
+        "positive_rows": 1046,
+        "groups": 14
+      },
+      "10-20": {
+        "recall": 0.0,
+        "W": 0.4880952380952381,
+        "positive_rows": 97,
+        "groups": 14
+      },
+      "20-40": {
+        "recall": 0.0,
+        "W": 0.3395061728395061,
+        "positive_rows": 172,
+        "groups": 27
+      },
+      "40-100000": {
+        "recall": 0.152014652014652,
+        "W": 0.375,
+        "positive_rows": 546,
+        "groups": 28
+      }
+    },
+    "Energy": {
+      "0-5": {
+        "recall": 0.0035250463821892395,
+        "W": 0.926829268292683,
+        "positive_rows": 10780,
+        "groups": 41
+      },
+      "5-10": {
+        "recall": 0.0124282982791587,
+        "W": 0.9285714285714286,
+        "positive_rows": 1046,
+        "groups": 14
+      },
+      "10-20": {
+        "recall": 0.09278350515463918,
+        "W": 0.8452380952380951,
+        "positive_rows": 97,
+        "groups": 14
+      },
+      "20-40": {
+        "recall": 0.040697674418604654,
+        "W": 0.8209876543209875,
+        "positive_rows": 172,
+        "groups": 27
+      },
+      "40-100000": {
+        "recall": 0.007326007326007326,
+        "W": 0.6297619047619047,
+        "positive_rows": 546,
+        "groups": 28
+      }
+    },
+    "Energy [ungated]": {
+      "0-5": {
+        "recall": 0.002319109461966605,
+        "W": 0.926829268292683,
+        "positive_rows": 10780,
+        "groups": 41
+      },
+      "5-10": {
+        "recall": 0.0124282982791587,
+        "W": 0.9285714285714286,
+        "positive_rows": 1046,
+        "groups": 14
+      },
+      "10-20": {
+        "recall": 0.041237113402061855,
+        "W": 0.8452380952380951,
+        "positive_rows": 97,
+        "groups": 14
+      },
+      "20-40": {
+        "recall": 0.03488372093023256,
+        "W": 0.8209876543209875,
+        "positive_rows": 172,
+        "groups": 27
+      },
+      "40-100000": {
+        "recall": 0.007326007326007326,
+        "W": 0.6297619047619047,
+        "positive_rows": 546,
+        "groups": 28
+      }
+    }
+  },
+  "bootstrap": {},
+  "group_size": [],
+  "calibration_alert_rate": {
+    "CrossPeer": 0.009966243369233243,
+    "PeerKernel": 0.009966243369233243,
+    "Energy": 0.009966243369233243,
+    "Service": 0.009966243369233243,
+    "Late": 0.009966243369233243,
+    "Signed": 0.009966243369233243,
+    "Cosine": 0.009966243369233243,
+    "Second": 0.009966243369233243,
+    "Uncentered": 0.009966243369233243,
+    "Inclusive": 0.009966243369233243,
+    "CrossPeer-noStd": 0.009966243369233243,
+    "CrossPeer-incl": 0.009966243369233243,
+    "CrossPeer-uncent": 0.009966243369233243
+  },
+  "network_shift_slots": {
+    "CrossPeer": 27,
+    "PeerKernel": 5,
+    "Energy": 149,
+    "Service": 146,
+    "Late": 146,
+    "Signed": 5,
+    "Cosine": 2,
+    "Second": 5,
+    "Uncentered": 5,
+    "Inclusive": 150,
+    "CrossPeer-noStd": 27,
+    "CrossPeer-incl": 146,
+    "CrossPeer-uncent": 26
+  },
+  "test_slots": 1953,
+  "runtime_seconds": {
+    "load": 2.220633500000986,
+    "encoder_fit": 17.735744199999317,
+    "encoder_transform": 24.024633599998197,
+    "hierarchy": 2.581119000002218,
+    "forecast_fit": 7.546404900000198,
+    "whitening_fit": 0.2388818999970681,
+    "calibration": 4.511468799995782,
+    "test_ungated": 34.62598799999978,
+    "test_gated_CrossPeer": 29.583360599994194,
+    "test_gated_PeerKernel": 15.695733000000473,
+    "test_gated_Energy": 23.65260450000642,
+    "test_gated_Service": 27.220350900002813,
+    "test_gated_Late": 25.386247900001763,
+    "test_gated_Signed": 24.594737599996733,
+    "test_gated_Cosine": 26.865126199998485,
+    "test_gated_Second": 27.88956020000478,
+    "test_gated_Uncentered": 27.065274699998554,
+    "test_gated_Inclusive": 25.397970500001975,
+    "test_gated_CrossPeer-noStd": 31.838235499999428,
+    "test_gated_CrossPeer-incl": 32.57627320000029,
+    "test_gated_CrossPeer-uncent": 32.08679960000154,
+    "ablation_noWhiten": 32.476234199995815,
+    "ablation_noCount": 30.420551700000942,
+    "ablation_noProto": 30.09389050000027,
+    "ablation_short": 27.7840176000027,
+    "ablation_noTemporal": 27.049598100005824,
+    "baseline_static": 0.17325789999449626,
+    "baseline_iforest": 25.83147630000167,
+    "baseline_knn": 31.803147499995248,
+    "baseline_ae_source": 5.7194941000052495,
+    "evaluation": 119.05959830000211
+  }
+}

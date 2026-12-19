@@ -1,0 +1,21 @@
+# environments and caches
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# data (download with setup_and_run.py; not redistributed)
+data/raw/**/*.csv
+data/raw/**/*.zip
+data/raw/**/*.parquet
+data/processed/
+
+# large per-run outputs and local logs
+results/**/test_scores.parquet
+results/**/source_names.parquet
+results_quick/
+logs/
+
+# local manuscript drafts
+manuscript/

@@ -1,0 +1,9 @@
+# CIC-IDS2017: use the GeneratedLabelledFlows export (folder "TrafficLabelling", 8 CSV files, 85 columns).
+# The MachineLearningCVE copy (79 columns, e.g. the Kaggle mirror chethuhn/network-intrusion-dataset) has no
+# source IP, destination IP or timestamp and is skipped automatically.
+dataset: cicids2017
+raw_dir: data/raw/CIC-IDS2017/TrafficLabelling
+processed_dir: data/processed
+results_dir: results
+slot_seconds: 60          # some 2017 files record minutes only, so use 60 s or more
+fix_12h_clock: auto       # restores afternoon hours that lost their PM marker
