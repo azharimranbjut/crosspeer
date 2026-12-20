@@ -1,8 +1,9 @@
 # CLAUDE.md — runbook for this repository
 
 This repository evaluates **CrossPeer** (source ranking during DDoS incidents) on CIC-IDS2017 and
-CSE-CIC-IDS2018 and fills the manuscript `manuscript/CrossPeer_Manuscript_Revised.docx` with the measured
-results. Read README.md for background. Report progress to the user briefly.
+CSE-CIC-IDS2018. `results/` holds the finished runs reported in the paper. When a Word template is present at
+`manuscript/CrossPeer_Manuscript_Revised.docx` (not part of the public repository), the pipeline also fills it
+with the measured results. Read README.md for background. Report progress to the user briefly.
 
 ## Fastest path (do this unless the user asks otherwise)
 
@@ -90,6 +91,8 @@ If memory runs out, lower `encoder.max_fit_flows`, `forecast.max_fit_groups` or 
   sensitivity analysis.
 
 ## Fill the manuscript
+
+This section applies only when `manuscript/` holds the Word template; the public repository does not include it.
 
 `python -m crosspeer fill-manuscript --out manuscript/CrossPeer_Manuscript_Filled.docx` lists any placeholder
 without a value (left red) and every `[[AUTHOR: ...]]` note. Write each note from `results/SUMMARY.md`,
