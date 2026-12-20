@@ -2,7 +2,6 @@
 
 Supplement for “Cross-Scale Peer Agreement for Source Ranking in DDoS Detection” by Azhar Imran, AI Applications Chair, University of Nizwa, Oman.
 
-This archive studies synthetic vectors only. It contains no network traffic, records from CIC datasets, or reproduction of FTG-Net-E or CrossAD. The scripts operate on local numerical arrays. They cannot infer intent or identify a real attack. The accompanying manuscript describes the use of OpenAI ChatGPT and Codex in study design, implementation, analysis, figures and drafting.
 
 ## Verify the results
 
